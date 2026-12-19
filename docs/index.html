@@ -108,7 +108,7 @@
     fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
     .hint { font-weight: 400; color: var(--text-3); font-size: 13px; margin-left: 4px; }
 
-    .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
     .topic { position: relative; }
     .topic input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
     .topic label {
@@ -325,7 +325,7 @@
 
         <div class="field-group">
           <label class="lbl" for="fb-message">Your message <span class="hint">required</span></label>
-          <textarea id="fb-message" name="message" maxlength="4000" required placeholder="Tell us everything. What did you do, what did you expect, and what happened?"></textarea>
+          <textarea id="fb-message" name="message" maxlength="2000" required placeholder="Tell us everything. What did you do, what did you expect, and what happened?"></textarea>
           <p class="form-error" id="fb-error" role="alert"></p>
         </div>
 
@@ -465,7 +465,7 @@
         var name = clean(document.getElementById('fb-name').value, 80);
         var email = clean(document.getElementById('fb-email').value, 120);
         var version = clean(document.getElementById('fb-version').value, 30);
-        var message = messageEl.value.trim().slice(0, 4000);
+        var message = messageEl.value.trim().slice(0, 2000);
         return { topic: topic, name: name, email: email, version: version, message: message };
       }
 
@@ -493,7 +493,11 @@
       }
 
       function makeIssueUrl(data) {
-        return REPO + '/issues/new?title=' + encodeURIComponent(subjectFor(data)) + '&body=' + encodeURIComponent(makeBody(data));
+        var issueData = { topic: data.topic, name: data.name, email: data.email, version: data.version, message: data.message };
+        if (issueData.message.length > 1500) {
+          issueData.message = issueData.message.slice(0, 1500) + '\n\n(Message shortened to fit the link. Send the full text by email instead.)';
+        }
+        return REPO + '/issues/new?title=' + encodeURIComponent(subjectFor(data)) + '&body=' + encodeURIComponent(makeBody(issueData));
       }
 
       function showSent(opened) {
