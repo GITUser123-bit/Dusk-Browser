@@ -56,9 +56,9 @@
     }
     .site-header .wrap {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; height: 64px;
+      flex-wrap: wrap; gap: 4px 16px; min-height: 64px; padding-top: 8px; padding-bottom: 8px;
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 17px; letter-spacing: 0.01em; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 17px; letter-spacing: 0.01em; white-space: nowrap; }
     .brand:hover { text-decoration: none; }
     .brand img { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 1px var(--border-strong); }
     .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -71,6 +71,12 @@
     .nav a.nav-cta {
       color: var(--accent-ink); background: var(--accent); font-weight: 650;
       display: inline-flex; align-items: center; gap: 6px; margin-left: 6px;
+    }
+    @media (max-width: 640px) {
+      .nav { gap: 2px; }
+      .nav a { padding: 7px 9px; font-size: 14px; }
+      .nav a.nav-cta { margin-left: 2px; }
+      .hero { padding-top: 40px; }
     }
     .nav a.nav-cta:hover { background: #c9b7ff; }
 
