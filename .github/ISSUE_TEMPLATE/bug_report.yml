@@ -1,0 +1,55 @@
+name: Bug report
+description: Something is broken or does not work the right way.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping make Dusk Browser better. Please fill in what you can."
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Tell us what went wrong.
+      placeholder: "Example: The start page clock stops updating after I change the theme."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do before the bug appeared?
+      placeholder: |
+        1. Open Dusk Browser
+        2. Go to Settings -> Appearance
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      placeholder: "Example: The clock should show the new time."
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Dusk Browser version
+      placeholder: "Example: 0.1.0"
+    validations:
+      required: false
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Example: Windows 11 24H2"
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or extra details
+      description: Drag in a screenshot if you have one. Please hide private data.
+    validations:
+      required: false

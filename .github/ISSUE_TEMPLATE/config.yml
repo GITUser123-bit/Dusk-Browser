@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Send private feedback by email
+    url: mailto:duskbrowser@gmail.com
+    about: Prefer to write to us directly? Send an email to duskbrowser@gmail.com.
+  - name: Dusk Browser feedback page
+    url: https://gituser123-bit.github.io/Dusk-Browser/
+    about: Use the feedback form to send a suggestion, bug, idea or review.

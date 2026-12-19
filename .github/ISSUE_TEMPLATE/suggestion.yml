@@ -1,0 +1,38 @@
+name: Suggestion or idea
+description: Share a suggestion, a new feature idea, or a review.
+title: "[Feedback] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback is this?
+      options:
+        - Suggestion (make something better)
+        - Idea (a new feature)
+        - Review (how Dusk feels to use)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Your feedback
+      description: Tell us what you think. Add as much detail as you like.
+      placeholder: "Example: I would love a shortcut to open the Spotify panel."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dusk Browser version
+      placeholder: "Example: 0.1.0"
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or extra details
+      description: Drag in a screenshot if it helps. Please hide private data.
+    validations:
+      required: false

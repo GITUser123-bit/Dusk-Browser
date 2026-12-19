@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feedback · Dusk Browser</title>
+  <meta name="description" content="Send feedback for Dusk Browser. Share a suggestion, report a bug, pitch an idea, or write a review." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <style>
+    :root {
+      --bg: #0d0c12;
+      --bg-soft: #131119;
+      --card: #17151f;
+      --card-hover: #1c1a26;
+      --input: #100f17;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f1f8;
+      --text-2: #b7b2c9;
+      --text-3: #8b869e;
+      --accent: #b9a3ff;
+      --accent-2: #8addd2;
+      --accent-ink: #1b1430;
+      --danger: #ff8a8a;
+      --success: #a8e6a1;
+      --radius: 16px;
+      --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 12% -8%, rgba(185, 163, 255, 0.20), transparent 62%),
+        radial-gradient(760px 480px at 100% 6%, rgba(138, 221, 210, 0.10), transparent 60%),
+        radial-gradient(700px 500px at 50% 110%, rgba(185, 163, 255, 0.08), transparent 65%),
+        var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(13, 12, 18, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .site-header .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 64px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 17px; letter-spacing: 0.01em; }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 1px var(--border-strong); }
+    .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav a {
+      color: var(--text-2); font-size: 14.5px; font-weight: 500;
+      padding: 8px 12px; border-radius: 10px; text-decoration: none;
+    }
+    .nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .nav a.active { color: var(--text); background: rgba(185, 163, 255, 0.14); }
+    .nav a.nav-cta {
+      color: var(--accent-ink); background: var(--accent); font-weight: 650;
+      display: inline-flex; align-items: center; gap: 6px; margin-left: 6px;
+    }
+    .nav a.nav-cta:hover { background: #c9b7ff; }
+
+    /* Hero */
+    .hero { padding: 64px 0 28px; max-width: 720px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); background: rgba(185, 163, 255, 0.10);
+      border: 1px solid rgba(185, 163, 255, 0.22);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .hero h1 { font-size: clamp(34px, 5vw, 50px); line-height: 1.08; letter-spacing: -0.02em; margin: 18px 0 14px; font-weight: 750; }
+    .hero p { margin: 0; color: var(--text-2); font-size: 17.5px; max-width: 620px; }
+
+    /* Layout */
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; padding-bottom: 72px; }
+    @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%), var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Form */
+    form.card { padding: 26px 26px 22px; }
+    .field-group { margin-bottom: 20px; }
+    .field-group > legend, .field-label {
+      display: block; font-size: 14px; font-weight: 650; color: var(--text);
+      margin-bottom: 10px; padding: 0;
+    }
+    fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
+    .hint { font-weight: 400; color: var(--text-3); font-size: 13px; margin-left: 4px; }
+
+    .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .topic { position: relative; }
+    .topic input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+    .topic label {
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 12px 13px; min-height: 74px;
+      background: var(--input); border: 1px solid var(--border); border-radius: 13px;
+      cursor: pointer; transition: border-color .15s, background .15s, transform .15s;
+    }
+    .topic label:hover { border-color: var(--border-strong); background: var(--card-hover); }
+    .topic .t-name { font-weight: 650; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
+    .topic .t-desc { font-size: 12.5px; color: var(--text-3); line-height: 1.35; }
+    .topic input:checked + label {
+      border-color: var(--accent);
+      background: rgba(185, 163, 255, 0.10);
+      box-shadow: 0 0 0 1px var(--accent) inset, 0 10px 26px -16px rgba(185, 163, 255, 0.7);
+    }
+    .topic input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+    label.lbl { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: var(--text-2); }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%; font: inherit; font-size: 15px; color: var(--text);
+      background: var(--input); border: 1px solid var(--border); border-radius: 11px;
+      padding: 11px 13px; transition: border-color .15s, box-shadow .15s;
+    }
+    input[type="text"]::placeholder, input[type="email"]::placeholder, textarea::placeholder { color: var(--text-3); }
+    input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(185, 163, 255, 0.18);
+    }
+    textarea { min-height: 168px; resize: vertical; line-height: 1.55; }
+    .invalid { border-color: var(--danger) !important; }
+
+    /* Rating */
+    .rating { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .stars { display: inline-flex; gap: 4px; }
+    .star {
+      width: 38px; height: 38px; display: inline-grid; place-items: center;
+      background: var(--input); border: 1px solid var(--border); border-radius: 10px;
+      color: var(--text-3); font-size: 19px; cursor: pointer; transition: all .12s;
+      padding: 0; font-family: inherit;
+    }
+    .star:hover { border-color: var(--border-strong); color: var(--accent); transform: translateY(-1px); }
+    .star.on { color: #ffd479; border-color: rgba(255, 212, 121, 0.5); background: rgba(255, 212, 121, 0.10); }
+    .rating-text { font-size: 13.5px; color: var(--text-3); }
+
+    /* Actions */
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font: inherit; font-size: 15px; font-weight: 650; cursor: pointer;
+      border-radius: 12px; padding: 12px 20px; border: 1px solid transparent;
+      transition: transform .12s, background .15s, border-color .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 14px 30px -16px rgba(185, 163, 255, 0.9); }
+    .btn-primary:hover { background: #c8b6ff; }
+    .btn-secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.06); }
+    .btn svg { width: 17px; height: 17px; }
+    .form-note { margin: 14px 0 0; font-size: 12.5px; color: var(--text-3); }
+    .form-error { margin: 10px 0 0; color: var(--danger); font-size: 13.5px; min-height: 0; }
+    .form-error:empty { display: none; }
+
+    /* Sent panel */
+    .sent { margin-top: 18px; border-top: 1px dashed var(--border); padding-top: 18px; }
+    .sent[hidden] { display: none; }
+    .sent-head { display: flex; gap: 10px; align-items: flex-start; }
+    .sent-ico {
+      flex: none; width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 15px;
+      background: rgba(168, 230, 161, 0.14); color: var(--success);
+      border: 1px solid rgba(168, 230, 161, 0.35);
+    }
+    .sent h3 { margin: 2px 0 4px; font-size: 16px; }
+    .sent p { margin: 0; color: var(--text-2); font-size: 14px; }
+    .sent .mini { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .mini-btn {
+      font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+      color: var(--text); background: var(--input); border: 1px solid var(--border);
+      border-radius: 9px; padding: 7px 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .mini-btn:hover { background: var(--card-hover); border-color: var(--border-strong); text-decoration: none; color: var(--text); }
+
+    /* Side cards */
+    .side { display: flex; flex-direction: column; gap: 16px; }
+    .side .card { padding: 20px; }
+    .side h2 { margin: 0 0 12px; font-size: 15px; letter-spacing: 0.01em; }
+    .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+    .steps li { display: flex; gap: 11px; font-size: 13.5px; color: var(--text-2); }
+    .step-n {
+      flex: none; width: 22px; height: 22px; border-radius: 7px;
+      display: grid; place-items: center; font-size: 12px; font-weight: 700;
+      color: var(--accent); background: rgba(185, 163, 255, 0.12); border: 1px solid rgba(185, 163, 255, 0.25);
+    }
+    .steps strong { color: var(--text); font-weight: 650; }
+    .ways { display: flex; flex-direction: column; gap: 8px; }
+    .way {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 11px; color: var(--text);
+      background: var(--input); border: 1px solid var(--border); font-size: 13.5px; font-weight: 550;
+      text-decoration: none; transition: border-color .15s, background .15s;
+    }
+    .way:hover { text-decoration: none; border-color: var(--border-strong); background: var(--card-hover); }
+    .way span { flex: 1; }
+    .way small { display: block; color: var(--text-3); font-weight: 400; font-size: 12px; }
+    .way .arrow { color: var(--text-3); }
+
+    /* Footer */
+    .site-footer { border-top: 1px solid var(--border); padding: 22px 0 30px; color: var(--text-3); font-size: 13.5px; }
+    .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; }
+    .site-footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .site-footer a { color: var(--text-2); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="https://github.com/GITUser123-bit/Dusk-Browser#readme">
+        <img src="assets/icon.png" alt="Dusk Browser icon" />
+        Dusk Browser
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="https://github.com/GITUser123-bit/Dusk-Browser#readme">Overview</a>
+        <a href="https://github.com/GITUser123-bit/Dusk-Browser#-screenshots">Screenshots</a>
+        <a class="active" href="./" aria-current="page">Feedback</a>
+        <a class="nav-cta" href="https://github.com/GITUser123-bit/Dusk-Browser/releases/latest">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Feedback · Dusk Browser</span>
+      <h1>Tell us what you think.</h1>
+      <p>Found a bug? Have a suggestion? Got an idea for a new feature? Or just want to write a review? Pick a topic, write your message, and send it straight to the Dusk team.</p>
+    </section>
+
+    <div class="layout">
+      <form class="card" id="feedback-form" novalidate>
+        <fieldset>
+          <legend>What is this about?</legend>
+          <div class="topics" role="radiogroup" aria-label="Feedback topic">
+            <div class="topic">
+              <input type="radio" name="topic" id="topic-suggestion" value="Suggestion" checked />
+              <label for="topic-suggestion">
+                <span class="t-name">💡 Suggestion</span>
+                <span class="t-desc">Make something that exists better</span>
+              </label>
+            </div>
+            <div class="topic">
+              <input type="radio" name="topic" id="topic-bug" value="Bug report" />
+              <label for="topic-bug">
+                <span class="t-name">🐞 Bug</span>
+                <span class="t-desc">Something is broken or looks wrong</span>
+              </label>
+            </div>
+            <div class="topic">
+              <input type="radio" name="topic" id="topic-idea" value="Idea" />
+              <label for="topic-idea">
+                <span class="t-name">✨ Idea</span>
+                <span class="t-desc">A new feature or a wild thought</span>
+              </label>
+            </div>
+            <div class="topic">
+              <input type="radio" name="topic" id="topic-review" value="Review" />
+              <label for="topic-review">
+                <span class="t-name">⭐ Review</span>
+                <span class="t-desc">How Dusk feels to use each day</span>
+              </label>
+            </div>
+            <div class="topic">
+              <input type="radio" name="topic" id="topic-other" value="Other" />
+              <label for="topic-other">
+                <span class="t-name">💬 Other</span>
+                <span class="t-desc">Anything else on your mind</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="row field-group">
+          <div>
+            <label class="lbl" for="fb-name">Name <span class="hint">optional</span></label>
+            <input type="text" id="fb-name" name="name" maxlength="80" autocomplete="name" placeholder="How should we call you?" />
+          </div>
+          <div>
+            <label class="lbl" for="fb-email">Email <span class="hint">optional, for a reply</span></label>
+            <input type="email" id="fb-email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <div class="row field-group">
+          <div>
+            <label class="lbl" for="fb-version">Dusk Browser version <span class="hint">optional</span></label>
+            <input type="text" id="fb-version" name="version" maxlength="30" placeholder="e.g. 0.1.0" />
+          </div>
+          <div>
+            <span class="lbl" id="rating-label">How do you feel about Dusk? <span class="hint">optional</span></span>
+            <div class="rating" role="group" aria-labelledby="rating-label">
+              <div class="stars" id="stars">
+                <button type="button" class="star" data-value="1" aria-label="1 out of 5" aria-pressed="false">★</button>
+                <button type="button" class="star" data-value="2" aria-label="2 out of 5" aria-pressed="false">★</button>
+                <button type="button" class="star" data-value="3" aria-label="3 out of 5" aria-pressed="false">★</button>
+                <button type="button" class="star" data-value="4" aria-label="4 out of 5" aria-pressed="false">★</button>
+                <button type="button" class="star" data-value="5" aria-label="5 out of 5" aria-pressed="false">★</button>
+              </div>
+              <span class="rating-text" id="rating-text">Tap to rate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="lbl" for="fb-message">Your message <span class="hint">required</span></label>
+          <textarea id="fb-message" name="message" maxlength="4000" required placeholder="Tell us everything. What did you do, what did you expect, and what happened?"></textarea>
+          <p class="form-error" id="fb-error" role="alert"></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="send-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+            Send feedback
+          </button>
+          <button type="button" class="btn btn-secondary" id="github-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            Post on GitHub instead
+          </button>
+        </div>
+        <p class="form-note">Your feedback goes to <a href="mailto:duskbrowser@gmail.com">duskbrowser@gmail.com</a>. We use your name and email only to read your message and reply. Please do not share passwords or other private data.</p>
+
+        <div class="sent" id="sent" hidden>
+          <div class="sent-head">
+            <span class="sent-ico" aria-hidden="true">✓</span>
+            <div>
+              <h3 id="sent-title">Your email app should open now.</h3>
+              <p id="sent-copy">Press <strong>Send</strong> in your email app to finish. No email app? Copy your feedback and send it to <a href="mailto:duskbrowser@gmail.com">duskbrowser@gmail.com</a> from any mailbox.</p>
+            </div>
+          </div>
+          <div class="mini">
+            <button type="button" class="mini-btn" id="again-btn">Open email again</button>
+            <button type="button" class="mini-btn" id="copy-btn">Copy my feedback</button>
+            <a class="mini-btn" href="mailto:duskbrowser@gmail.com">Email us directly</a>
+          </div>
+        </div>
+      </form>
+
+      <aside class="side">
+        <div class="card">
+          <h2>What happens next</h2>
+          <ol class="steps">
+            <li><span class="step-n">1</span><span><strong>Send it.</strong> Your email app opens with your feedback ready. Press Send.</span></li>
+            <li><span class="step-n">2</span><span><strong>We read it.</strong> Every bug report, idea and review is read by the Dusk team.</span></li>
+            <li><span class="step-n">3</span><span><strong>We reply or fix it.</strong> Leave your email if you want an answer. Bug fixes and new features come in later updates.</span></li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Other ways to reach us</h2>
+          <div class="ways">
+            <a class="way" href="https://github.com/GITUser123-bit/Dusk-Browser/issues/new?template=bug_report.yml" target="_blank" rel="noopener">
+              <span>Report a bug<small>Open a GitHub issue</small></span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="way" href="https://github.com/GITUser123-bit/Dusk-Browser/issues/new?template=suggestion.yml" target="_blank" rel="noopener">
+              <span>Share a suggestion<small>Open a GitHub issue</small></span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="way" href="https://github.com/GITUser123-bit/Dusk-Browser/issues" target="_blank" rel="noopener">
+              <span>See all issues<small>GitHub</small></span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="way" href="mailto:duskbrowser@gmail.com">
+              <span>Email us directly<small>duskbrowser@gmail.com</small></span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Dusk Browser · MIT License</span>
+      <span class="links">
+        <a href="https://github.com/GITUser123-bit/Dusk-Browser#readme">Overview</a>
+        <a href="https://github.com/GITUser123-bit/Dusk-Browser/releases/latest">Download</a>
+        <a href="https://github.com/GITUser123-bit/Dusk-Browser/issues">Issues</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var TO_EMAIL = 'duskbrowser@gmail.com';
+      var REPO = 'https://github.com/GITUser123-bit/Dusk-Browser';
+      var form = document.getElementById('feedback-form');
+      var messageEl = document.getElementById('fb-message');
+      var errorEl = document.getElementById('fb-error');
+      var sentEl = document.getElementById('sent');
+      var sentTitle = document.getElementById('sent-title');
+      var sendBtn = document.getElementById('send-btn');
+      var againBtn = document.getElementById('again-btn');
+      var copyBtn = document.getElementById('copy-btn');
+      var githubBtn = document.getElementById('github-btn');
+      var stars = Array.prototype.slice.call(document.querySelectorAll('.star'));
+      var ratingText = document.getElementById('rating-text');
+      var rating = 0;
+      var lastMailto = '';
+      var lastCopy = '';
+
+      var placeholders = {
+        'Suggestion': 'What can we make better? Tell us what you use and how it could work nicer.',
+        'Bug report': 'What happened? What did you do before it broke? What did you expect to see?',
+        'Idea': 'Describe your idea. What should it do, and why would it help you?',
+        'Review': 'How does Dusk feel to use each day? What do you love, and what could be better?',
+        'Other': 'Tell us anything that is on your mind.'
+      };
+
+      function currentTopic() {
+        var picked = form.querySelector('input[name="topic"]:checked');
+        return picked ? picked.value : 'Other';
+      }
+
+      function updatePlaceholder() {
+        messageEl.placeholder = placeholders[currentTopic()] || placeholders.Other;
+      }
+      form.querySelectorAll('input[name="topic"]').forEach(function (radio) {
+        radio.addEventListener('change', updatePlaceholder);
+      });
+      updatePlaceholder();
+
+      function paintStars() {
+        stars.forEach(function (star, index) {
+          var on = index < rating;
+          star.classList.toggle('on', on);
+          star.setAttribute('aria-pressed', String(star.dataset.value === String(rating)));
+        });
+        ratingText.textContent = rating === 0 ? 'Tap to rate' : rating + ' / 5';
+      }
+      stars.forEach(function (star) {
+        star.addEventListener('click', function () {
+          var value = Number(star.dataset.value);
+          rating = (rating === value) ? 0 : value;
+          paintStars();
+        });
+      });
+      paintStars();
+
+      function clean(value, max) {
+        return (value || '').trim().replace(/\s+/g, ' ').slice(0, max || 200);
+      }
+
+      function buildFeedback() {
+        var topic = currentTopic();
+        var name = clean(document.getElementById('fb-name').value, 80);
+        var email = clean(document.getElementById('fb-email').value, 120);
+        var version = clean(document.getElementById('fb-version').value, 30);
+        var message = messageEl.value.trim().slice(0, 4000);
+        return { topic: topic, name: name, email: email, version: version, message: message };
+      }
+
+      function makeBody(data) {
+        var lines = ['Category: ' + data.topic];
+        lines.push('Name: ' + (data.name || '(not given)'));
+        lines.push('Email: ' + (data.email || '(not given)'));
+        lines.push('Dusk Browser version: ' + (data.version || '(not given)'));
+        lines.push('Rating: ' + (rating ? rating + ' / 5' : '(not given)'));
+        lines.push('');
+        lines.push('Message:');
+        lines.push(data.message);
+        lines.push('');
+        lines.push('—');
+        lines.push('Sent from the Dusk Browser feedback page');
+        return lines.join('\r\n');
+      }
+
+      function subjectFor(data) {
+        return '[Dusk Feedback] ' + data.topic + (data.name ? ' from ' + data.name : '');
+      }
+
+      function makeMailto(data) {
+        return 'mailto:' + TO_EMAIL + '?subject=' + encodeURIComponent(subjectFor(data)) + '&body=' + encodeURIComponent(makeBody(data));
+      }
+
+      function makeIssueUrl(data) {
+        return REPO + '/issues/new?title=' + encodeURIComponent(subjectFor(data)) + '&body=' + encodeURIComponent(makeBody(data));
+      }
+
+      function showSent(opened) {
+        sentEl.hidden = false;
+        sentTitle.textContent = opened ? 'Your email app should open now.' : 'Your feedback is ready.';
+        sentEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      sendBtn.addEventListener('click', function () { /* handled by submit */ });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var data = buildFeedback();
+        if (!data.message) {
+          errorEl.textContent = 'Please write a short message before you send.';
+          messageEl.classList.add('invalid');
+          messageEl.focus();
+          return;
+        }
+        if (data.message.length < 4) {
+          errorEl.textContent = 'Please add a little more detail so we can help.';
+          messageEl.classList.add('invalid');
+          messageEl.focus();
+          return;
+        }
+        var email = data.email;
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errorEl.textContent = 'That email address does not look right. Fix it or leave it empty.';
+          document.getElementById('fb-email').classList.add('invalid');
+          document.getElementById('fb-email').focus();
+          return;
+        }
+        errorEl.textContent = '';
+        messageEl.classList.remove('invalid');
+        document.getElementById('fb-email').classList.remove('invalid');
+        lastCopy = subjectFor(data) + '\r\n\r\n' + makeBody(data);
+        lastMailto = makeMailto(data);
+        window.location.href = lastMailto;
+        showSent(true);
+      });
+
+      messageEl.addEventListener('input', function () {
+        if (messageEl.value.trim().length >= 4) {
+          errorEl.textContent = '';
+          messageEl.classList.remove('invalid');
+        }
+      });
+
+      document.getElementById('fb-email').addEventListener('input', function () {
+        this.classList.remove('invalid');
+      });
+
+      againBtn.addEventListener('click', function () {
+        if (lastMailto) window.location.href = lastMailto;
+      });
+
+      copyBtn.addEventListener('click', function () {
+        var text = lastCopy || makeBody(buildFeedback());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyBtn.textContent = 'Copied ✓';
+            setTimeout(function () { copyBtn.textContent = 'Copy my feedback'; }, 2200);
+          }, function () { window.prompt('Copy your feedback:', text); });
+        } else {
+          window.prompt('Copy your feedback:', text);
+        }
+      });
+
+      githubBtn.addEventListener('click', function () {
+        var data = buildFeedback();
+        if (!data.message) {
+          errorEl.textContent = 'Write your message first, then post it on GitHub.';
+          messageEl.classList.add('invalid');
+          messageEl.focus();
+          return;
+        }
+        errorEl.textContent = '';
+        window.open(makeIssueUrl(data), '_blank', 'noopener');
+      });
+    })();
+  </script>
+</body>
+</html>
