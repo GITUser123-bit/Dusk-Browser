@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gituser123-bit.github.io/Dusk-Browser/sitemap.xml
