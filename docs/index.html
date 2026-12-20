@@ -3,36 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Feedback · Dusk Browser</title>
-  <meta name="description" content="Dusk Browser is a fast desktop web browser for Windows with themes, custom backgrounds and a built-in Spotify panel. Download it and send feedback, bug reports, ideas or reviews." />
-  <meta name="keywords" content="Dusk Browser, web browser, desktop browser, Windows browser, Electron, themes, custom backgrounds, Spotify" />
-  <meta property="og:title" content="Dusk Browser — Feedback and Download" />
-  <meta property="og:description" content="Send feedback for Dusk Browser or download the Windows installer." />
+  <title>Dusk Browser — Download for Windows</title>
+  <meta name="description" content="Download Dusk Browser for Windows 10 and 11 (64-bit). A calm, private desktop browser with themes, custom backgrounds and a Spotify panel. Free installer, version 0.1.0." />
+  <meta name="keywords" content="Dusk Browser, download, web browser, desktop browser, Windows browser, Electron, themes, custom backgrounds, Spotify" />
+  <meta property="og:title" content="Dusk Browser — Download for Windows" />
+  <meta property="og:description" content="A calm, private desktop browser with themes, your own backgrounds and Spotify inside. Free download for Windows." />
   <meta property="og:url" content="https://gituser123-bit.github.io/Dusk-Browser/" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://gituser123-bit.github.io/Dusk-Browser/assets/icon.png" />
+  <meta property="og:image" content="https://gituser123-bit.github.io/Dusk-Browser/assets/logo.png" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="canonical" href="https://gituser123-bit.github.io/Dusk-Browser/" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="UlCtbkuhAgBYOkLmaiiJzCCRKlmT2qAZ04aUoWTCY3U" />
   <style>
     :root {
-      --bg: #0d0c12;
-      --bg-soft: #131119;
-      --card: #17151f;
-      --card-hover: #1c1a26;
-      --input: #100f17;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --bg: #05040a;
+      --card: rgba(20, 18, 30, 0.62);
+      --card-solid: #12101b;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.2);
       --text: #f3f1f8;
       --text-2: #b7b2c9;
       --text-3: #8b869e;
       --accent: #b9a3ff;
       --accent-2: #8addd2;
       --accent-ink: #1b1430;
-      --danger: #ff8a8a;
-      --success: #a8e6a1;
-      --radius: 16px;
+      --radius: 18px;
       --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     }
     * { box-sizing: border-box; }
@@ -42,559 +38,490 @@
       min-height: 100vh;
       font-family: var(--font);
       color: var(--text);
-      background:
-        radial-gradient(900px 520px at 12% -8%, rgba(185, 163, 255, 0.20), transparent 62%),
-        radial-gradient(760px 480px at 100% 6%, rgba(138, 221, 210, 0.10), transparent 60%),
-        radial-gradient(700px 500px at 50% 110%, rgba(185, 163, 255, 0.08), transparent 65%),
-        var(--bg);
-      line-height: 1.55;
+      background: var(--bg);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+    /* Moving star canvas */
+    #stars {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; display: block; pointer-events: none;
+    }
+    /* Soft nebula glow over the stars */
+    .nebula {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(900px 620px at 14% 8%, rgba(126, 96, 220, 0.26), transparent 62%),
+        radial-gradient(820px 560px at 92% 18%, rgba(70, 170, 170, 0.14), transparent 62%),
+        radial-gradient(900px 640px at 50% 108%, rgba(126, 96, 220, 0.16), transparent 66%);
+    }
+    .vignette {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(1200px 800px at 50% 40%, transparent 55%, rgba(5, 4, 10, 0.72) 100%);
+    }
+    .page { position: relative; z-index: 2; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
     /* Header */
     .site-header {
       position: sticky; top: 0; z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(13, 12, 18, 0.72);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(6, 5, 12, 0.55);
       border-bottom: 1px solid var(--border);
     }
     .site-header .wrap {
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 4px 16px; min-height: 64px; padding-top: 8px; padding-bottom: 8px;
+      flex-wrap: wrap; gap: 4px 16px; min-height: 66px; padding-top: 8px; padding-bottom: 8px;
     }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 17px; letter-spacing: 0.01em; white-space: nowrap; }
     .brand:hover { text-decoration: none; }
-    .brand img { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 1px var(--border-strong); }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 1px var(--border-strong); }
     .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .nav a {
       color: var(--text-2); font-size: 14.5px; font-weight: 500;
       padding: 8px 12px; border-radius: 10px; text-decoration: none;
+      transition: color .15s, background .15s;
     }
-    .nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
-    .nav a.active { color: var(--text); background: rgba(185, 163, 255, 0.14); }
-    .nav a.nav-cta {
-      color: var(--accent-ink); background: var(--accent); font-weight: 650;
-      display: inline-flex; align-items: center; gap: 6px; margin-left: 6px;
-    }
-    @media (max-width: 640px) {
-      .wrap { padding-left: 18px; padding-right: 18px; }
-      .nav { gap: 2px; }
-      .nav a { padding: 6px 8px; font-size: 13.5px; }
-      .nav a.nav-cta { margin-left: 2px; }
-      .brand { font-size: 16px; }
-      .hero { padding-top: 40px; }
-      .card, form.card { padding: 20px; }
-    }
+    .nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.07); }
+    .nav a.active { color: var(--text); background: rgba(185, 163, 255, 0.16); }
+    .nav a.nav-cta { color: var(--accent-ink); background: var(--accent); font-weight: 650; margin-left: 6px; }
     .nav a.nav-cta:hover { background: #c9b7ff; }
 
     /* Hero */
-    .hero { padding: 64px 0 28px; max-width: 720px; }
+    section.hero.wrap { padding: 92px 0 56px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .hero-logo {
+      width: 132px; height: 132px; border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.16), 0 0 70px 6px rgba(185, 163, 255, 0.28);
+      margin-bottom: 26px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 12.5px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--accent); background: rgba(185, 163, 255, 0.10);
-      border: 1px solid rgba(185, 163, 255, 0.22);
-      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(185, 163, 255, 0.24);
+      padding: 6px 13px; border-radius: 999px;
     }
-    .hero h1 { font-size: clamp(34px, 5vw, 50px); line-height: 1.08; letter-spacing: -0.02em; margin: 18px 0 14px; font-weight: 750; }
-    .hero p { margin: 0; color: var(--text-2); font-size: 17.5px; max-width: 620px; }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 66px); line-height: 1.05; letter-spacing: -0.025em;
+      margin: 20px 0 16px; font-weight: 750;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(100deg, #e8deff 0%, #b9a3ff 45%, #8addd2 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { margin: 0; color: var(--text-2); font-size: 18.5px; max-width: 640px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 26px; border-radius: 14px;
+      font-weight: 650; font-size: 16.5px; text-decoration: none;
+      transition: transform .15s, background .15s, border-color .15s, box-shadow .15s;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-2px); }
+    .btn-primary {
+      color: var(--accent-ink);
+      background: linear-gradient(135deg, #c9b7ff, #9f86ff);
+      box-shadow: 0 14px 40px -14px rgba(160, 130, 255, 0.85);
+    }
+    .btn-primary:hover { box-shadow: 0 18px 48px -14px rgba(160, 130, 255, 1); background: linear-gradient(135deg, #d4c5ff, #ac96ff); }
+    .btn-ghost {
+      color: var(--text); background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.32); }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .cta-meta { margin-top: 16px; color: var(--text-3); font-size: 13.5px; }
+    .cta-meta strong { color: var(--text-2); font-weight: 600; }
 
-    /* Layout */
-    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; padding-bottom: 72px; }
-    @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+    /* Sections */
+    section.wrap { padding-top: 56px; padding-bottom: 56px; }
+    .sec-head { text-align: center; margin-bottom: 36px; }
+    .sec-head h2 { font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 720; }
+    .sec-head p { margin: 0 auto; color: var(--text-2); max-width: 560px; font-size: 16.5px; }
 
     .card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%), var(--card);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.75);
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.85);
     }
 
-    /* Form */
-    form.card { padding: 26px 26px 22px; }
-    .field-group { margin-bottom: 20px; }
-    .field-group > legend, .field-label {
-      display: block; font-size: 14px; font-weight: 650; color: var(--text);
-      margin-bottom: 10px; padding: 0;
+    .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+    .feature { transition: border-color .15s, transform .15s, background .15s; }
+    .feature:hover { border-color: var(--border-strong); transform: translateY(-3px); background: rgba(26, 23, 40, 0.72); }
+    .feature .ic {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(185, 163, 255, 0.22), rgba(138, 221, 210, 0.14));
+      border: 1px solid rgba(185, 163, 255, 0.28);
+      color: #ddd2ff;
     }
-    fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
-    .hint { font-weight: 400; color: var(--text-3); font-size: 13px; margin-left: 4px; }
+    .feature .ic svg { width: 22px; height: 22px; }
+    .feature h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 680; }
+    .feature p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.5; }
 
-    .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-    .topic { position: relative; }
-    .topic input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-    .topic label {
-      display: flex; flex-direction: column; gap: 2px;
-      padding: 12px 13px; min-height: 74px;
-      background: var(--input); border: 1px solid var(--border); border-radius: 13px;
-      cursor: pointer; transition: border-color .15s, background .15s, transform .15s;
-    }
-    .topic label:hover { border-color: var(--border-strong); background: var(--card-hover); }
-    .topic .t-name { font-weight: 650; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
-    .topic .t-desc { font-size: 12.5px; color: var(--text-3); line-height: 1.35; }
-    .topic input:checked + label {
-      border-color: var(--accent);
-      background: rgba(185, 163, 255, 0.10);
-      box-shadow: 0 0 0 1px var(--accent) inset, 0 10px 26px -16px rgba(185, 163, 255, 0.7);
-    }
-    .topic input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* Screenshots */
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
+    .shot { padding: 0; overflow: hidden; }
+    .shot img { display: block; width: 100%; height: auto; background: #0c0b12; }
+    .shot figcaption { padding: 14px 18px 16px; color: var(--text-2); font-size: 14px; }
+    .shot figcaption strong { color: var(--text); font-weight: 640; display: block; margin-bottom: 2px; }
 
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    /* Install steps */
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
+    @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+    .step { position: relative; padding-top: 26px; }
+    .step .num {
+      position: absolute; top: -14px; left: 22px;
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-weight: 700; font-size: 14px; color: var(--accent-ink);
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(185, 163, 255, 0.16);
+    }
+    .step h3 { margin: 6px 0 6px; font-size: 16px; font-weight: 660; }
+    .step p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+    .step code { color: #e6ddff; background: rgba(255, 255, 255, 0.07); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
 
-    label.lbl { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: var(--text-2); }
-    input[type="text"], input[type="email"], textarea {
-      width: 100%; font: inherit; font-size: 15px; color: var(--text);
-      background: var(--input); border: 1px solid var(--border); border-radius: 11px;
-      padding: 11px 13px; transition: border-color .15s, box-shadow .15s;
+    .good-to-know { margin-top: 18px; }
+    .good-to-know h2 { margin: 0 0 14px; font-size: 19px; font-weight: 680; }
+    .good-to-know ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 26px; }
+    @media (max-width: 700px) { .good-to-know ul { grid-template-columns: 1fr; } }
+    .good-to-know li { position: relative; padding-left: 24px; color: var(--text-2); font-size: 14.5px; }
+    .good-to-know li::before {
+      content: ""; position: absolute; left: 2px; top: 7px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 10px rgba(185, 163, 255, 0.6);
     }
-    input[type="text"]::placeholder, input[type="email"]::placeholder, textarea::placeholder { color: var(--text-3); }
-    input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
-      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(185, 163, 255, 0.18);
-    }
-    textarea { min-height: 168px; resize: vertical; line-height: 1.55; }
-    .invalid { border-color: var(--danger) !important; }
 
-    /* Rating */
-    .rating { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .stars { display: inline-flex; gap: 4px; }
-    .star {
-      width: 38px; height: 38px; display: inline-grid; place-items: center;
-      background: var(--input); border: 1px solid var(--border); border-radius: 10px;
-      color: var(--text-3); font-size: 19px; cursor: pointer; transition: all .12s;
-      padding: 0; font-family: inherit;
+    /* Final CTA */
+    .final {
+      text-align: center; padding: 44px 24px;
+      background:
+        radial-gradient(520px 220px at 50% 0%, rgba(185, 163, 255, 0.18), transparent 70%),
+        var(--card);
     }
-    .star:hover { border-color: var(--border-strong); color: var(--accent); transform: translateY(-1px); }
-    .star.on { color: #ffd479; border-color: rgba(255, 212, 121, 0.5); background: rgba(255, 212, 121, 0.10); }
-    .rating-text { font-size: 13.5px; color: var(--text-3); }
-
-    /* Actions */
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      font: inherit; font-size: 15px; font-weight: 650; cursor: pointer;
-      border-radius: 12px; padding: 12px 20px; border: 1px solid transparent;
-      transition: transform .12s, background .15s, border-color .15s;
-    }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 14px 30px -16px rgba(185, 163, 255, 0.9); }
-    .btn-primary:hover { background: #c8b6ff; }
-    .btn-secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.06); }
-    .btn svg { width: 17px; height: 17px; }
-    .form-note { margin: 14px 0 0; font-size: 12.5px; color: var(--text-3); }
-    .form-error { margin: 10px 0 0; color: var(--danger); font-size: 13.5px; min-height: 0; }
-    .form-error:empty { display: none; }
-
-    /* Sent panel */
-    .sent { margin-top: 18px; border-top: 1px dashed var(--border); padding-top: 18px; }
-    .sent[hidden] { display: none; }
-    .sent-head { display: flex; gap: 10px; align-items: flex-start; }
-    .sent-ico {
-      flex: none; width: 30px; height: 30px; border-radius: 50%;
-      display: grid; place-items: center; font-size: 15px;
-      background: rgba(168, 230, 161, 0.14); color: var(--success);
-      border: 1px solid rgba(168, 230, 161, 0.35);
-    }
-    .sent h3 { margin: 2px 0 4px; font-size: 16px; }
-    .sent p { margin: 0; color: var(--text-2); font-size: 14px; }
-    .sent .mini { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .mini-btn {
-      font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
-      color: var(--text); background: var(--input); border: 1px solid var(--border);
-      border-radius: 9px; padding: 7px 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .mini-btn:hover { background: var(--card-hover); border-color: var(--border-strong); text-decoration: none; color: var(--text); }
-
-    /* Side cards */
-    .side { display: flex; flex-direction: column; gap: 16px; }
-    .side .card { padding: 20px; }
-    .side h2 { margin: 0 0 12px; font-size: 15px; letter-spacing: 0.01em; }
-    .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-    .steps li { display: flex; gap: 11px; font-size: 13.5px; color: var(--text-2); }
-    .step-n {
-      flex: none; width: 22px; height: 22px; border-radius: 7px;
-      display: grid; place-items: center; font-size: 12px; font-weight: 700;
-      color: var(--accent); background: rgba(185, 163, 255, 0.12); border: 1px solid rgba(185, 163, 255, 0.25);
-    }
-    .steps strong { color: var(--text); font-weight: 650; }
-    .ways { display: flex; flex-direction: column; gap: 8px; }
-    .way {
-      display: flex; align-items: center; gap: 10px;
-      padding: 10px 12px; border-radius: 11px; color: var(--text);
-      background: var(--input); border: 1px solid var(--border); font-size: 13.5px; font-weight: 550;
-      text-decoration: none; transition: border-color .15s, background .15s;
-    }
-    .way:hover { text-decoration: none; border-color: var(--border-strong); background: var(--card-hover); }
-    .way span { flex: 1; }
-    .way small { display: block; color: var(--text-3); font-weight: 400; font-size: 12px; }
-    .way .arrow { color: var(--text-3); }
+    .final h2 { margin: 0 0 8px; font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -0.02em; }
+    .final p { margin: 0 0 24px; color: var(--text-2); }
 
     /* Footer */
-    .site-footer { border-top: 1px solid var(--border); padding: 22px 0 30px; color: var(--text-3); font-size: 13.5px; }
-    .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; }
-    .site-footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .site-footer a { color: var(--text-2); }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+    .site-footer { border-top: 1px solid var(--border); padding: 28px 0 40px; background: rgba(6, 5, 12, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+    .foot-links a { color: var(--text-2); }
+    .foot-links a:hover { color: var(--text); }
+    .copy { color: var(--text-3); font-size: 13px; }
+
+    @media (max-width: 640px) {
+      .wrap { padding-left: 18px; padding-right: 18px; }
+      section.hero.wrap { padding: 60px 0 40px; }
+      .hero-logo { width: 104px; height: 104px; }
+      .nav { gap: 2px; }
+      .nav a { padding: 6px 8px; font-size: 13.5px; }
+      .nav a.nav-cta { margin-left: 2px; }
+      .brand { font-size: 16px; }
+      .card { padding: 20px; }
+      .shot { padding: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-logo { animation: none; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="https://github.com/GITUser123-bit/Dusk-Browser#readme">
-        <img src="assets/icon.png" alt="Dusk Browser icon" />
-        Dusk Browser
-      </a>
-      <nav class="nav" aria-label="Main">
-        <a href="https://github.com/GITUser123-bit/Dusk-Browser#readme">Overview</a>
-        <a href="https://github.com/GITUser123-bit/Dusk-Browser#-screenshots">Screenshots</a>
-        <a class="active" href="./" aria-current="page">Feedback</a>
-        <a class="nav-cta" href="https://github.com/GITUser123-bit/Dusk-Browser/releases/latest">Download</a>
-      </nav>
-    </div>
-  </header>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <main class="wrap">
-    <section class="hero">
-      <span class="eyebrow">Feedback · Dusk Browser</span>
-      <h1>Tell us what you think.</h1>
-      <p>Found a bug? Have a suggestion? Got an idea for a new feature? Or just want to write a review? Pick a topic, write your message, and send it straight to the Dusk team.</p>
-    </section>
+  <div class="page">
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top">
+          <img src="assets/logo.png" alt="Dusk Browser logo" />
+          Dusk Browser
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a class="active" href="#top" aria-current="page">Download</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#install">How to install</a>
+          <a href="feedback.html">Feedback</a>
+          <a class="nav-cta" href="https://github.com/GITUser123-bit/Dusk-Browser/releases/latest">Releases</a>
+        </nav>
+      </div>
+    </header>
 
-    <div class="layout">
-      <form class="card" id="feedback-form" novalidate>
-        <fieldset>
-          <legend>What is this about?</legend>
-          <div class="topics" role="radiogroup" aria-label="Feedback topic">
-            <div class="topic">
-              <input type="radio" name="topic" id="topic-suggestion" value="Suggestion" checked />
-              <label for="topic-suggestion">
-                <span class="t-name">💡 Suggestion</span>
-                <span class="t-desc">Make something that exists better</span>
-              </label>
-            </div>
-            <div class="topic">
-              <input type="radio" name="topic" id="topic-bug" value="Bug report" />
-              <label for="topic-bug">
-                <span class="t-name">🐞 Bug</span>
-                <span class="t-desc">Something is broken or looks wrong</span>
-              </label>
-            </div>
-            <div class="topic">
-              <input type="radio" name="topic" id="topic-idea" value="Idea" />
-              <label for="topic-idea">
-                <span class="t-name">✨ Idea</span>
-                <span class="t-desc">A new feature or a wild thought</span>
-              </label>
-            </div>
-            <div class="topic">
-              <input type="radio" name="topic" id="topic-review" value="Review" />
-              <label for="topic-review">
-                <span class="t-name">⭐ Review</span>
-                <span class="t-desc">How Dusk feels to use each day</span>
-              </label>
-            </div>
-            <div class="topic">
-              <input type="radio" name="topic" id="topic-other" value="Other" />
-              <label for="topic-other">
-                <span class="t-name">💬 Other</span>
-                <span class="t-desc">Anything else on your mind</span>
-              </label>
-            </div>
-          </div>
-        </fieldset>
-
-        <div class="row field-group">
-          <div>
-            <label class="lbl" for="fb-name">Name <span class="hint">optional</span></label>
-            <input type="text" id="fb-name" name="name" maxlength="80" autocomplete="name" placeholder="How should we call you?" />
-          </div>
-          <div>
-            <label class="lbl" for="fb-email">Email <span class="hint">optional, for a reply</span></label>
-            <input type="email" id="fb-email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com" />
-          </div>
+    <main id="top">
+      <section class="hero wrap">
+        <img class="hero-logo" src="assets/logo.png" alt="Dusk Browser logo" width="132" height="132" />
+        <span class="eyebrow">Version 0.1.0 · Windows 10 &amp; 11 · 64-bit</span>
+        <h1>Your desktop, <span class="grad">after dark.</span></h1>
+        <p class="lead">Dusk Browser is a calm, private desktop browser for Windows. Themes that are truly yours, your own backgrounds, and Spotify right inside the browser.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/GITUser123-bit/Dusk-Browser/releases/download/v0.1.0/Dusk-Browser-Setup-0.1.0-x64.exe" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.2 4.5v6.9H3V5.5Zm0 7.1h7.2v6.9L3 18.5v-5.9Zm8.4-8.3L21 3v8.4h-9.6V4.3Zm0 9.3H21V21l-9.6-1.4v-6Z"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-ghost" href="#screenshots">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            See screenshots
+          </a>
         </div>
+        <p class="cta-meta">Free download · <strong>Dusk-Browser-Setup-0.1.0-x64.exe</strong> · 123 MB</p>
+      </section>
 
-        <div class="row field-group">
-          <div>
-            <label class="lbl" for="fb-version">Dusk Browser version <span class="hint">optional</span></label>
-            <input type="text" id="fb-version" name="version" maxlength="30" placeholder="e.g. 0.1.0" />
-          </div>
-          <div>
-            <span class="lbl" id="rating-label">How do you feel about Dusk? <span class="hint">optional</span></span>
-            <div class="rating" role="group" aria-labelledby="rating-label">
-              <div class="stars" id="stars">
-                <button type="button" class="star" data-value="1" aria-label="1 out of 5" aria-pressed="false">★</button>
-                <button type="button" class="star" data-value="2" aria-label="2 out of 5" aria-pressed="false">★</button>
-                <button type="button" class="star" data-value="3" aria-label="3 out of 5" aria-pressed="false">★</button>
-                <button type="button" class="star" data-value="4" aria-label="4 out of 5" aria-pressed="false">★</button>
-                <button type="button" class="star" data-value="5" aria-label="5 out of 5" aria-pressed="false">★</button>
-              </div>
-              <span class="rating-text" id="rating-text">Tap to rate</span>
-            </div>
-          </div>
+      <section class="wrap" id="features">
+        <div class="sec-head">
+          <h2>Everything a browser needs. Less noise.</h2>
+          <p>Built for focus, with deep control over how it looks and works.</p>
         </div>
-
-        <div class="field-group">
-          <label class="lbl" for="fb-message">Your message <span class="hint">required</span></label>
-          <textarea id="fb-message" name="message" maxlength="2000" required placeholder="Tell us everything. What did you do, what did you expect, and what happened?"></textarea>
-          <p class="form-error" id="fb-error" role="alert"></p>
+        <div class="features">
+          <article class="card feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>A start page that feels like home</h3>
+            <p>Big clock, date, search, notes, weather, calendar, shortcut tiles and a private notes card. Turn each piece on or off.</p>
+          </article>
+          <article class="card feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2.2-.9 2.2-1.9 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.9 1.9-1.9H17a4 4 0 0 0 4-4c0-5-4-8.5-9-7.5Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/></svg></div>
+            <h3>Themes that are truly yours</h3>
+            <p>Dark, Light, System and Custom modes. Three theme slots, eight palettes and full color control over every part of the interface.</p>
+          </article>
+          <article class="card feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-5-5L5 20"/></svg></div>
+            <h3>Backgrounds for your start page</h3>
+            <p>Five built-in backgrounds, plus your own image. Images stay on your device and are never uploaded.</p>
+          </article>
+          <article class="card feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+            <h3>Spotify inside the browser</h3>
+            <p>Open the Spotify web player in a docked panel and control playback from the sidebar while you browse.</p>
+          </article>
+          <article class="card feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Private by design</h3>
+            <p>Your data stays on your device. Tracking protection, HTTPS-only mode, cookie and popup blocking, and a privacy dashboard.</p>
+          </article>
+          <article class="card feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+            <h3>Fast and light</h3>
+            <p>Tab suspension, background throttling and hardware acceleration controls keep the browser quick.</p>
+          </article>
         </div>
+      </section>
 
-        <div class="actions">
-          <button type="submit" class="btn btn-primary" id="send-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
-            Send feedback
-          </button>
-          <button type="button" class="btn btn-secondary" id="github-btn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            Post on GitHub instead
-          </button>
+      <section class="wrap" id="screenshots">
+        <div class="sec-head">
+          <h2>Take a look inside</h2>
+          <p>Screenshots from the Personal profile of Dusk Browser.</p>
         </div>
-        <p class="form-note">Your feedback goes to <a href="mailto:duskbrowser@gmail.com">duskbrowser@gmail.com</a>. We use your name and email only to read your message and reply. Please do not share passwords or other private data.</p>
-
-        <div class="sent" id="sent" hidden>
-          <div class="sent-head">
-            <span class="sent-ico" aria-hidden="true">✓</span>
-            <div>
-              <h3 id="sent-title">Your email app should open now.</h3>
-              <p id="sent-copy">Press <strong>Send</strong> in your email app to finish. No email app? Copy your feedback and send it to <a href="mailto:duskbrowser@gmail.com">duskbrowser@gmail.com</a> from any mailbox.</p>
-            </div>
-          </div>
-          <div class="mini">
-            <button type="button" class="mini-btn" id="again-btn">Open email again</button>
-            <button type="button" class="mini-btn" id="copy-btn">Copy my feedback</button>
-            <a class="mini-btn" href="mailto:duskbrowser@gmail.com">Email us directly</a>
-          </div>
+        <div class="shots">
+          <figure class="card shot">
+            <img src="assets/screenshots/02-start-page.png" alt="Dusk Browser start page with clock, search, notes, weather, calendar and Spotify sidebar" loading="lazy" />
+            <figcaption><strong>Start page</strong>Clock, search, notes, weather, calendar, shortcuts and Spotify in the sidebar.</figcaption>
+          </figure>
+          <figure class="card shot">
+            <img src="assets/screenshots/03-customize-backgrounds.png" alt="Customize start page panel with backgrounds and widget options" loading="lazy" />
+            <figcaption><strong>Customize your start page</strong>Pick a background, set the sidebar and tab bar, and switch widgets on or off.</figcaption>
+          </figure>
+          <figure class="card shot">
+            <img src="assets/screenshots/05-themes-and-palettes.png" alt="Theme palettes and color fields" loading="lazy" />
+            <figcaption><strong>Themes and palettes</strong>Eight palettes, plus exact color fields for every part of the interface.</figcaption>
+          </figure>
+          <figure class="card shot">
+            <img src="assets/screenshots/06-spotify-panel.png" alt="Spotify web player in a docked panel inside Dusk Browser" loading="lazy" />
+            <figcaption><strong>Spotify inside Dusk</strong>Play, pause and skip from the sidebar while you browse.</figcaption>
+          </figure>
         </div>
-      </form>
+      </section>
 
-      <aside class="side">
-        <div class="card">
-          <h2>What happens next</h2>
-          <ol class="steps">
-            <li><span class="step-n">1</span><span><strong>Send it.</strong> Your email app opens with your feedback ready. Press Send.</span></li>
-            <li><span class="step-n">2</span><span><strong>We read it.</strong> Every bug report, idea and review is read by the Dusk team.</span></li>
-            <li><span class="step-n">3</span><span><strong>We reply or fix it.</strong> Leave your email if you want an answer. Bug fixes and new features come in later updates.</span></li>
-          </ol>
+      <section class="wrap" id="install">
+        <div class="sec-head">
+          <h2>Install in a few clicks</h2>
+          <p>Dusk Browser is free and installs for all users on this PC.</p>
         </div>
+        <div class="steps">
+          <article class="card step">
+            <span class="num">1</span>
+            <h3>Download the installer</h3>
+            <p>Press <strong>Download for Windows</strong> to get <code>Dusk-Browser-Setup-0.1.0-x64.exe</code>.</p>
+          </article>
+          <article class="card step">
+            <span class="num">2</span>
+            <h3>Run the setup file</h3>
+            <p>Open the file you downloaded. Windows may ask you to confirm.</p>
+          </article>
+          <article class="card step">
+            <span class="num">3</span>
+            <h3>Let it install</h3>
+            <p>Dusk installs to <code>C:\Program Files\Dusk_Browser</code>. Wait for it to finish.</p>
+          </article>
+          <article class="card step">
+            <span class="num">4</span>
+            <h3>Open Dusk Browser</h3>
+            <p>Start it from the desktop shortcut, the Start menu, or the install folder.</p>
+          </article>
+        </div>
+        <div class="card good-to-know">
+          <h2>Good to know</h2>
+          <ul>
+            <li>Works on Windows 10 and Windows 11, 64-bit.</li>
+            <li>The installer adds a <strong>Dusk Browser</strong> entry in Settings → Apps.</li>
+            <li>To remove it, use <code>uninstall.exe</code> in the install folder. Dusk asks if you want to keep your browsing data.</li>
+            <li>Dusk is a modified Electron build and is VMP-signed.</li>
+            <li>Your themes, backgrounds and data stay on your device.</li>
+            <li>You can also see all files on the <a href="https://github.com/GITUser123-bit/Dusk-Browser/releases/latest">Releases page</a>.</li>
+          </ul>
+        </div>
+      </section>
 
-        <div class="card">
-          <h2>Other ways to reach us</h2>
-          <div class="ways">
-            <a class="way" href="https://github.com/GITUser123-bit/Dusk-Browser/issues/new?template=bug_report.yml" target="_blank" rel="noopener">
-              <span>Report a bug<small>Open a GitHub issue</small></span><span class="arrow" aria-hidden="true">↗</span>
+      <section class="wrap" style="padding-top: 12px; padding-bottom: 76px;">
+        <div class="card final">
+          <h2>Ready to browse after dark?</h2>
+          <p>Download Dusk Browser and make it yours.</p>
+          <div class="cta-row" style="margin-top: 0;">
+            <a class="btn btn-primary" href="https://github.com/GITUser123-bit/Dusk-Browser/releases/download/v0.1.0/Dusk-Browser-Setup-0.1.0-x64.exe" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.2 4.5v6.9H3V5.5Zm0 7.1h7.2v6.9L3 18.5v-5.9Zm8.4-8.3L21 3v8.4h-9.6V4.3Zm0 9.3H21V21l-9.6-1.4v-6Z"/></svg>
+              Download for Windows
             </a>
-            <a class="way" href="https://github.com/GITUser123-bit/Dusk-Browser/issues/new?template=suggestion.yml" target="_blank" rel="noopener">
-              <span>Share a suggestion<small>Open a GitHub issue</small></span><span class="arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="way" href="https://github.com/GITUser123-bit/Dusk-Browser/issues" target="_blank" rel="noopener">
-              <span>See all issues<small>GitHub</small></span><span class="arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="way" href="mailto:duskbrowser@gmail.com">
-              <span>Email us directly<small>duskbrowser@gmail.com</small></span><span class="arrow" aria-hidden="true">↗</span>
-            </a>
+            <a class="btn btn-ghost" href="feedback.html">Send feedback</a>
           </div>
         </div>
-      </aside>
-    </div>
-  </main>
+      </section>
+    </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>© 2026 Dusk Browser · MIT License</span>
-      <span class="links">
-        <a href="https://github.com/GITUser123-bit/Dusk-Browser#readme">Overview</a>
-        <a href="https://github.com/GITUser123-bit/Dusk-Browser/releases/latest">Download</a>
-        <a href="https://github.com/GITUser123-bit/Dusk-Browser/issues">Issues</a>
-      </span>
-    </div>
-  </footer>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-links">
+          <a href="https://github.com/GITUser123-bit/Dusk-Browser#readme">GitHub</a>
+          <a href="https://github.com/GITUser123-bit/Dusk-Browser/releases/latest">Releases</a>
+          <a href="feedback.html">Feedback</a>
+          <a href="https://github.com/GITUser123-bit/Dusk-Browser/issues">Issues</a>
+          <a href="mailto:duskbrowser@gmail.com">duskbrowser@gmail.com</a>
+        </div>
+        <span class="copy">© 2026 Dusk Browser</span>
+      </div>
+    </footer>
+  </div>
 
   <script>
     (function () {
-      var TO_EMAIL = 'duskbrowser@gmail.com';
-      var REPO = 'https://github.com/GITUser123-bit/Dusk-Browser';
-      var form = document.getElementById('feedback-form');
-      var messageEl = document.getElementById('fb-message');
-      var errorEl = document.getElementById('fb-error');
-      var sentEl = document.getElementById('sent');
-      var sentTitle = document.getElementById('sent-title');
-      var sendBtn = document.getElementById('send-btn');
-      var againBtn = document.getElementById('again-btn');
-      var copyBtn = document.getElementById('copy-btn');
-      var githubBtn = document.getElementById('github-btn');
-      var stars = Array.prototype.slice.call(document.querySelectorAll('.star'));
-      var ratingText = document.getElementById('rating-text');
-      var rating = 0;
-      var lastMailto = '';
-      var lastCopy = '';
+      var canvas = document.getElementById('stars');
+      var ctx = canvas.getContext('2d');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var FOV = 560, DEPTH = 1500, SPEED = 46;
+      var w = 0, h = 0, dpr = 1, stars = [], last = 0, running = true;
 
-      var placeholders = {
-        'Suggestion': 'What can we make better? Tell us what you use and how it could work nicer.',
-        'Bug report': 'What happened? What did you do before it broke? What did you expect to see?',
-        'Idea': 'Describe your idea. What should it do, and why would it help you?',
-        'Review': 'How does Dusk feel to use each day? What do you love, and what could be better?',
-        'Other': 'Tell us anything that is on your mind.'
-      };
-
-      function currentTopic() {
-        var picked = form.querySelector('input[name="topic"]:checked');
-        return picked ? picked.value : 'Other';
+      function pickTint() {
+        var r = Math.random();
+        if (r < 0.16) return '185,163,255';   // violet
+        if (r < 0.28) return '138,221,210';   // teal
+        if (r < 0.36) return '255,236,214';   // warm
+        return '255,255,255';
       }
-
-      function updatePlaceholder() {
-        messageEl.placeholder = placeholders[currentTopic()] || placeholders.Other;
+      function makeStar(z) {
+        var a = Math.random() * Math.PI * 2;
+        var rad = Math.sqrt(Math.random()) * Math.max(w, h) * 0.72;
+        return {
+          x: Math.cos(a) * rad,
+          y: Math.sin(a) * rad,
+          z: z,
+          tint: pickTint(),
+          tw: Math.random() * Math.PI * 2,
+          twn: 0.6 + Math.random() * 1.6
+        };
       }
-      form.querySelectorAll('input[name="topic"]').forEach(function (radio) {
-        radio.addEventListener('change', updatePlaceholder);
-      });
-      updatePlaceholder();
-
-      function paintStars() {
-        stars.forEach(function (star, index) {
-          var on = index < rating;
-          star.classList.toggle('on', on);
-          star.setAttribute('aria-pressed', String(star.dataset.value === String(rating)));
-        });
-        ratingText.textContent = rating === 0 ? 'Tap to rate' : rating + ' / 5';
+      function build() {
+        var count = Math.round(Math.min(620, Math.max(200, (w * h) / 2600)));
+        stars = [];
+        for (var i = 0; i < count; i++) stars.push(makeStar(60 + Math.random() * (DEPTH - 60)));
       }
-      stars.forEach(function (star) {
-        star.addEventListener('click', function () {
-          var value = Number(star.dataset.value);
-          rating = (rating === value) ? 0 : value;
-          paintStars();
-        });
-      });
-      paintStars();
-
-      function clean(value, max) {
-        return (value || '').trim().replace(/\s+/g, ' ').slice(0, max || 200);
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        build();
+        if (reduce) drawFrame(0, false);
       }
-
-      function buildFeedback() {
-        var topic = currentTopic();
-        var name = clean(document.getElementById('fb-name').value, 80);
-        var email = clean(document.getElementById('fb-email').value, 120);
-        var version = clean(document.getElementById('fb-version').value, 30);
-        var message = messageEl.value.trim().slice(0, 2000);
-        return { topic: topic, name: name, email: email, version: version, message: message };
-      }
-
-      function makeBody(data) {
-        var lines = ['Category: ' + data.topic];
-        lines.push('Name: ' + (data.name || '(not given)'));
-        lines.push('Email: ' + (data.email || '(not given)'));
-        lines.push('Dusk Browser version: ' + (data.version || '(not given)'));
-        lines.push('Rating: ' + (rating ? rating + ' / 5' : '(not given)'));
-        lines.push('');
-        lines.push('Message:');
-        lines.push(data.message);
-        lines.push('');
-        lines.push('—');
-        lines.push('Sent from the Dusk Browser feedback page');
-        return lines.join('\r\n');
-      }
-
-      function subjectFor(data) {
-        return '[Dusk Feedback] ' + data.topic + (data.name ? ' from ' + data.name : '');
-      }
-
-      function makeMailto(data) {
-        return 'mailto:' + TO_EMAIL + '?subject=' + encodeURIComponent(subjectFor(data)) + '&body=' + encodeURIComponent(makeBody(data));
-      }
-
-      function makeIssueUrl(data) {
-        var issueData = { topic: data.topic, name: data.name, email: data.email, version: data.version, message: data.message };
-        if (issueData.message.length > 1500) {
-          issueData.message = issueData.message.slice(0, 1500) + '\n\n(Message shortened to fit the link. Send the full text by email instead.)';
+      function drawFrame(dt, streak) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'lighter';
+        var cx = w / 2, cy = h / 2;
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          var prevZ = s.z;
+          if (dt > 0) {
+            s.z -= SPEED * dt * (0.65 + (1 - s.z / DEPTH) * 0.9);
+            if (s.z < 26) { var n = makeStar(DEPTH); s.x = n.x; s.y = n.y; s.z = DEPTH; s.tint = n.tint; prevZ = DEPTH; }
+            s.tw += s.twn * dt;
+          }
+          var k = FOV / s.z;
+          var x = cx + s.x * k;
+          var y = cy + s.y * k;
+          if (x < -40 || x > w + 40 || y < -40 || y > h + 40) continue;
+          var depth = 1 - s.z / DEPTH;           // 0 far .. 1 near
+          var size = Math.max(0.35, k * 1.9);
+          var twinkle = 0.78 + 0.22 * Math.sin(s.tw);
+          var alpha = Math.min(1, (0.18 + depth * 0.82) * twinkle);
+          if (streak && dt > 0 && prevZ > s.z) {
+            var pk = FOV / prevZ;
+            var px = cx + s.x * pk;
+            var py = cy + s.y * pk;
+            ctx.strokeStyle = 'rgba(' + s.tint + ',' + (alpha * 0.55).toFixed(3) + ')';
+            ctx.lineWidth = Math.max(0.5, size * 0.85);
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+          }
+          ctx.fillStyle = 'rgba(' + s.tint + ',' + alpha.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, Math.PI * 2);
+          ctx.fill();
+          if (depth > 0.72) {
+            ctx.fillStyle = 'rgba(' + s.tint + ',' + (alpha * 0.16).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(x, y, size * 3.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
-        return REPO + '/issues/new?title=' + encodeURIComponent(subjectFor(data)) + '&body=' + encodeURIComponent(makeBody(issueData));
+        ctx.globalCompositeOperation = 'source-over';
       }
-
-      function showSent(opened) {
-        sentEl.hidden = false;
-        sentTitle.textContent = opened ? 'Your email app should open now.' : 'Your feedback is ready.';
-        sentEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      function loop(t) {
+        if (!running) return;
+        if (!last) last = t;
+        var dt = Math.min(0.05, (t - last) / 1000);
+        last = t;
+        drawFrame(dt, true);
+        requestAnimationFrame(loop);
       }
-
-      sendBtn.addEventListener('click', function () { /* handled by submit */ });
-
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        var data = buildFeedback();
-        if (!data.message) {
-          errorEl.textContent = 'Please write a short message before you send.';
-          messageEl.classList.add('invalid');
-          messageEl.focus();
-          return;
-        }
-        if (data.message.length < 4) {
-          errorEl.textContent = 'Please add a little more detail so we can help.';
-          messageEl.classList.add('invalid');
-          messageEl.focus();
-          return;
-        }
-        var email = data.email;
-        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          errorEl.textContent = 'That email address does not look right. Fix it or leave it empty.';
-          document.getElementById('fb-email').classList.add('invalid');
-          document.getElementById('fb-email').focus();
-          return;
-        }
-        errorEl.textContent = '';
-        messageEl.classList.remove('invalid');
-        document.getElementById('fb-email').classList.remove('invalid');
-        lastCopy = subjectFor(data) + '\r\n\r\n' + makeBody(data);
-        lastMailto = makeMailto(data);
-        window.location.href = lastMailto;
-        showSent(true);
+      var rT;
+      window.addEventListener('resize', function () { clearTimeout(rT); rT = setTimeout(resize, 120); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { running = false; }
+        else if (!reduce && !running) { running = true; last = 0; requestAnimationFrame(loop); }
       });
-
-      messageEl.addEventListener('input', function () {
-        if (messageEl.value.trim().length >= 4) {
-          errorEl.textContent = '';
-          messageEl.classList.remove('invalid');
-        }
-      });
-
-      document.getElementById('fb-email').addEventListener('input', function () {
-        this.classList.remove('invalid');
-      });
-
-      againBtn.addEventListener('click', function () {
-        if (lastMailto) window.location.href = lastMailto;
-      });
-
-      copyBtn.addEventListener('click', function () {
-        var text = lastCopy || makeBody(buildFeedback());
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            copyBtn.textContent = 'Copied ✓';
-            setTimeout(function () { copyBtn.textContent = 'Copy my feedback'; }, 2200);
-          }, function () { window.prompt('Copy your feedback:', text); });
-        } else {
-          window.prompt('Copy your feedback:', text);
-        }
-      });
-
-      githubBtn.addEventListener('click', function () {
-        var data = buildFeedback();
-        if (!data.message) {
-          errorEl.textContent = 'Write your message first, then post it on GitHub.';
-          messageEl.classList.add('invalid');
-          messageEl.focus();
-          return;
-        }
-        errorEl.textContent = '';
-        window.open(makeIssueUrl(data), '_blank', 'noopener');
-      });
+      resize();
+      if (!reduce) requestAnimationFrame(loop);
     })();
   </script>
 </body>

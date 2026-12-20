@@ -4,7 +4,7 @@
 Dusk is built for focus. It has a quiet start page, deep theme control, your own backgrounds, and a Spotify player that lives inside the browser.
 
 [![Download](https://img.shields.io/badge/Download-Dusk--Browser--Setup--0.1.0--x64.exe-6f5bd4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GITUser123-bit/Dusk-Browser/releases/latest)
-[![Feedback](https://img.shields.io/badge/Feedback-Send%20a%20suggestion%2C%20bug%20or%20review-b9a3ff?style=for-the-badge&logo=maildotru&logoColor=1b1430)](https://gituser123-bit.github.io/Dusk-Browser/)
+[![Feedback](https://img.shields.io/badge/Feedback-Send%20a%20suggestion%2C%20bug%20or%20review-b9a3ff?style=for-the-badge&logo=maildotru&logoColor=1b1430)](https://gituser123-bit.github.io/Dusk-Browser/feedback.html)
 
 ---
 
@@ -140,7 +140,7 @@ npm run dist      # build the Windows installer
 
 Found a bug? Have a suggestion, an idea or a review? We would love to hear it.
 
-**Feedback page:** **[Send feedback →](https://gituser123-bit.github.io/Dusk-Browser/)**
+**Feedback page:** **[Send feedback →](https://gituser123-bit.github.io/Dusk-Browser/feedback.html)**
 
 On the feedback page you can:
 
