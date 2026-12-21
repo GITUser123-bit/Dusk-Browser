@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Pick your space</title>
+    <link rel="stylesheet" href="profile-picker.css" />
+  </head>
+  <body>
+    <div class="picker-glow" aria-hidden="true"></div>
+    <main class="picker">
+      <header class="picker-head">
+        <img id="mark" class="picker-mark" alt="" draggable="false" />
+        <h1>Pick your space</h1>
+        <p>Each space keeps its own pages, bookmarks and colours.</p>
+      </header>
+
+      <section id="cards" class="picker-cards" aria-label="Profiles"></section>
+
+      <footer class="picker-foot">
+        <button id="guestBtn" class="picker-guest" type="button">
+          <span class="picker-guest-icon" aria-hidden="true">&#9675;</span>
+          Guest mode
+        </button>
+        <label class="picker-switch-row">
+          <span>Show on startup</span>
+          <span class="picker-switch">
+            <input id="showStartup" type="checkbox" />
+            <span class="picker-switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </footer>
+    </main>
+
+    <div id="modal" class="picker-modal-backdrop" hidden>
+      <div class="picker-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h2 id="modalTitle">Add a profile</h2>
+        <div id="modalBody"></div>
+        <div class="picker-modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+
+    <div id="notice" class="picker-notice" hidden role="status"></div>
+    <script src="profile-picker.js"></script>
+  </body>
+</html>

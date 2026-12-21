@@ -1,0 +1,95 @@
+/* ---------------------------------------------------------------------------
+   Type scale. One stack, 15px base, 13px smallest, nothing under weight 400.
+   Cascade order means these rules win over the older small-size rules.
+   --------------------------------------------------------------------------- */
+:root {
+  --font-ui: 'Segoe UI Variable', 'Segoe UI', Inter, system-ui, sans-serif;
+  --font-size-base: 15px;
+  --font-size-small: 13px;
+  --font-size-heading: 20px;
+  --font-size-page: 28px;
+  --font-weight-body: 400;
+  --font-weight-label: 600;
+  --font-weight-heading: 700;
+  --line-height: 1.45;
+}
+
+html, body, #root { font-family: var(--font-ui); }
+body {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height);
+  letter-spacing: 0;
+}
+button, input, select, textarea { font-family: inherit; }
+
+h1, h2, h3 { letter-spacing: -0.02em; }
+
+/* Page and section titles */
+.panel-header h1,
+.settings-heading h2,
+.welcome-head h1 {
+  font-size: var(--font-size-page);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.2;
+}
+.card-heading h3,
+.modal-head h2,
+.sidebar-title-row h2,
+.history-group h2,
+.privacy-hero h2,
+.empty-state h3,
+.customizer-section h3 {
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.25;
+}
+
+/* Controls and labels: 600 */
+.button, .menu-item, .tab-title, .workspace-pill, .dusk-select-field,
+.dusk-select-option.is-selected, .settings-nav-item, .sidebar-link strong,
+.sidebar-workspace strong, .suggestion-copy strong, .theme-slot-name,
+.color-field-label, .setting-copy strong, .tab-preview-copy strong,
+.tab-search-copy strong, .download-title strong, .history-main strong,
+.bookmark-main strong, .extension-copy > strong, .profile-card strong,
+.custom-engine-row strong, .process-row strong, .logo-wordmark {
+  font-weight: 600;
+}
+
+/* Body and helper text */
+p, span, small, label, input, textarea, .text-input, .address-bar input,
+.menu-item, .tab-title, .dusk-select-option, .sidebar-link small,
+.suggestion-copy small, .setting-copy span, .card-heading p,
+.panel-header p, .settings-heading p {
+  line-height: var(--line-height);
+}
+
+/* Everything stays at or above 13px, body at 15px */
+.tab-title, .address-bar input, .menu-item {
+  font-size: var(--font-size-base);
+}
+small, .fine-print, .suggestion-copy small, .sidebar-link small,
+.suggestion-foot, .menu-foot, .setting-copy span, .card-heading p,
+.panel-header p, .settings-heading p, .muted-copy, .dialog-hint,
+.app-tooltip, .dusk-select-option, .dusk-select-field {
+  font-size: var(--font-size-small);
+  font-weight: 500;
+}
+.setting-copy span, .card-heading p, .panel-header p, .settings-heading p,
+.suggestion-copy small, .sidebar-link small, .fine-print { font-weight: 500; }
+
+/* Heights that must fit the larger text */
+.address-bar { height: 40px; }
+.tab { height: calc(var(--tab-height) + 4px); }
+.menu-item { min-height: 38px; }
+.dusk-select-option { min-height: 36px; }
+.dusk-select-field { height: 38px; }
+.suggestion-row { height: 46px; }
+.button { min-height: 36px; }
+.text-input, .select-input { height: 36px; }
+
+/* The large clock and weather number must not be light */
+.newtab-clock, .weather-now > strong { font-weight: 700; }
+.newtab-search input { font-size: var(--font-size-base); font-weight: 400; }
+.favicon-fallback { font-weight: 700; }

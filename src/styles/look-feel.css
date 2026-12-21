@@ -1,0 +1,329 @@
+/* ---------------------------------------------------------------------------
+   Look & feel pass.
+   - App-owned dropdown (replaces native Windows list)
+   - App tooltip (replaces black system title boxes)
+   - Setting rows: clear stacked copy, rounded, gentle lift on hover
+   - Opening-surface animation: 120-220ms ease-out, fade + slight move,
+     opacity/position only. Nothing appears instantly.
+   --------------------------------------------------------------------------- */
+
+/* ---------- shared motion ---------- */
+@keyframes dusk-surface-in {
+  from { opacity: 0; transform: translateY(5px) scale(0.995); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes dusk-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes dusk-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes dusk-section-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Menus, popovers, address suggestions, tab preview: fade + rise when opening */
+.main-menu,
+.dropdown-menu,
+.address-popover,
+.tab-preview,
+.popover {
+  animation: dusk-surface-in 160ms ease-out;
+}
+
+/* Dialogs: backdrop fades, card rises */
+.modal-backdrop {
+  animation: dusk-backdrop-in 150ms ease-out;
+}
+.modal-card {
+  animation: dusk-surface-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Side panels (bookmarks/history/downloads/privacy) slide-rise in via the layer */
+.panel-layer {
+  animation: dusk-section-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Settings sections and cards settle in when a section opens */
+.settings-content > *,
+.panel-page .card {
+  animation: dusk-section-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Sidebar / tab search / toasts keep their existing entrance, shortened to the same family */
+.sidebar {
+  animation: dusk-surface-in 160ms ease-out;
+}
+.tab-search-backdrop,
+.toast {
+  animation: dusk-fade-in 150ms ease-out;
+}
+
+/* ---------- app dropdown ---------- */
+.dusk-select {
+  position: relative;
+  display: inline-block;
+  min-width: 0;
+}
+
+.dusk-select-field {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--elevated);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+.dusk-select-field:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--elevated) 88%, var(--accent-soft));
+}
+.dusk-select.is-open .dusk-select-field {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.dusk-select-field:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.dusk-select-value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dusk-select-chevron {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  transition: transform 160ms ease-out;
+}
+.dusk-select.is-open .dusk-select-chevron {
+  transform: rotate(180deg);
+}
+
+.dusk-select-list {
+  position: fixed;
+  z-index: 1200;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 5px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  background: var(--elevated);
+  box-shadow: 0 20px 55px var(--shadow);
+  animation: dusk-surface-in 160ms ease-out;
+  transform-origin: top center;
+}
+
+.dusk-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 30px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 110ms ease, color 110ms ease;
+}
+.dusk-select-option:hover,
+.dusk-select-option:focus-visible {
+  background: var(--selected);
+  color: var(--text);
+  outline: none;
+}
+.dusk-select-option.is-selected {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+.dusk-select-check {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+/* Full-width hosts (settings rows, welcome fields) */
+.welcome-field .dusk-select {
+  width: 100%;
+}
+.welcome-field .dusk-select-field {
+  height: 36px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+}
+.filter-select .dusk-select {
+  flex: 1;
+  min-width: 0;
+}
+.filter-select .dusk-select-field {
+  height: 24px;
+  padding: 0 4px 0 2px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.filter-select .dusk-select.is-open .dusk-select-field {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* ---------- app tooltip ---------- */
+.app-tooltip {
+  position: fixed;
+  z-index: 3000;
+  transform: translateX(-50%);
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  background: var(--elevated);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 12px 32px var(--shadow);
+  pointer-events: none;
+  animation: dusk-fade-in 140ms ease-out;
+}
+.app-tooltip.is-above {
+  transform: translateX(-50%) translateY(-100%);
+}
+
+/* ---------- setting rows: title line, dimmer description, clear gaps, lift ---------- */
+.setting-row {
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin: 0 -12px;
+  transition: background 140ms ease, transform 140ms ease;
+}
+.setting-row:hover {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  transform: translateY(-1px);
+}
+.setting-copy {
+  gap: 4px;
+}
+.setting-copy strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.setting-copy span {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Settings controls inside rows get breathing room */
+.setting-control {
+  flex: 0 0 auto;
+}
+
+/* ---------- new-tab page: premium, spacious, Dusk's own style ---------- */
+.newtab-main {
+  padding-top: clamp(14px, 2.8vh, 34px);
+  padding-bottom: 48px;
+}
+
+.newtab-greeting {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--border) 48%, transparent);
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+  backdrop-filter: blur(14px);
+  margin-bottom: 18px;
+}
+
+.newtab-date {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.newtab-search {
+  height: 58px;
+  margin-top: 40px;
+  border-radius: 999px;
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.newtab-search:focus-within {
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.3),
+    0 0 0 5px color-mix(in srgb, var(--accent) 12%, transparent),
+    0 0 34px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.newtab-search input {
+  font-size: 14.5px;
+}
+
+.shortcut-tile {
+  border-radius: 18px;
+  padding: 10px 6px 8px;
+  transition: background 160ms ease, transform 160ms ease, color 160ms ease;
+}
+.shortcut-tile:hover {
+  transform: translateY(-4px);
+}
+.shortcut-icon {
+  border-radius: 18px;
+  width: 52px;
+  height: 52px;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.shortcut-tile:hover .shortcut-icon {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.28),
+    0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.widget-grid {
+  gap: 16px;
+  margin-top: 52px;
+}
+.newtab-widget {
+  border-radius: 22px;
+  padding: 18px;
+  min-height: 168px;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+.newtab-widget:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-menu, .dropdown-menu, .address-popover, .tab-preview, .popover,
+  .modal-backdrop, .modal-card, .panel-layer, .settings-content > *,
+  .panel-page .card, .sidebar, .dusk-select-list, .app-tooltip,
+  .setting-row, .shortcut-tile, .newtab-widget {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

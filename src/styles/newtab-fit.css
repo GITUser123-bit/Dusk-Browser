@@ -1,0 +1,408 @@
+/* ---------------------------------------------------------------------------
+   New-tab page fit (owner request, December 2026):
+   - The page never scrolls. Header, content and footer fit the window.
+   - The content shrinks to fit a short window: smaller clock, tighter
+     gaps, smaller widgets. Only a card may scroll inside itself.
+   - Narrow windows stack in one column: clock and search first, then the
+     widgets, and everything still fits the screen height.
+   - Text colour follows the page background. A dark background keeps
+     white text in dark and light theme; a light background (class
+     is-page-light, set from the saved background) flips text to dark.
+   Loaded last so it wins over every earlier new-tab rule.
+   --------------------------------------------------------------------------- */
+
+/* --- no page scroll: the page is exactly the window --- */
+.newtab {
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+}
+.newtab-header {
+  flex: 0 0 auto;
+  padding: clamp(10px, 2.4vh, 22px) clamp(14px, 2.6vw, 30px) clamp(2px, 1vh, 8px);
+}
+.newtab-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(6px, 1.6vh, 22px) 0 clamp(8px, 1.8vh, 26px);
+}
+.nt-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.nt-row {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.nt-slot {
+  min-height: 0;
+}
+.nt-slot-left,
+.nt-slot-right {
+  overflow: hidden;
+}
+.newtab-footer {
+  flex: 0 0 auto;
+  margin-top: 0;
+  padding: clamp(6px, 1.4vh, 16px) clamp(14px, 2.6vw, 30px) clamp(10px, 2vh, 20px);
+}
+.newtab::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cards may scroll inside themselves, never the page. */
+.newtab-widget {
+  overflow: hidden;
+}
+.notes-widget textarea {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* --- shrink to fit a short window --- */
+.newtab-hero {
+  max-height: 100%;
+  min-height: 0;
+}
+.newtab-clock {
+  font-size: min(clamp(56px, 8.5vw, 104px), 15cqw, clamp(34px, 11vh, 104px));
+}
+.newtab-greeting-row {
+  margin-bottom: clamp(6px, 1.6vh, 14px);
+}
+.newtab-date {
+  margin-top: clamp(4px, 1.2vh, 10px);
+}
+.newtab-search {
+  margin-top: clamp(12px, 3vh, 36px);
+  height: clamp(42px, 7vh, 60px);
+}
+.nt-slot-center {
+  gap: clamp(10px, 2vh, 16px);
+}
+.newtab-main .shortcut-section {
+  margin-top: clamp(10px, 2.4vh, 34px);
+}
+.shortcut-grid {
+  gap: clamp(8px, 1.6vh, 18px) 16px;
+}
+.nt-slot-left,
+.nt-slot-right {
+  gap: clamp(8px, 1.6vh, 16px);
+}
+.newtab-widget {
+  min-height: 0;
+  padding: clamp(10px, 2vh, 20px) clamp(12px, 2vw, 22px);
+}
+.nt-slot-bottom {
+  margin-top: clamp(8px, 2vh, 26px);
+}
+.nt-editor-bar {
+  margin-bottom: clamp(8px, 1.6vh, 18px);
+}
+
+/* Short windows: tighten gaps and shrink the clock. */
+@media (max-height: 760px) {
+  .newtab-main {
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+  .newtab-clock {
+    font-size: min(clamp(34px, 6vw, 64px), 14cqw, 9.5vh);
+  }
+  .newtab-search {
+    margin-top: 14px;
+    height: 46px;
+  }
+  .shortcut-logo-wrap {
+    width: 48px;
+    height: 48px;
+  }
+  .shortcut-tile {
+    width: 78px;
+    gap: 6px;
+  }
+  .newtab-widget {
+    padding: 12px 14px;
+  }
+  .nt-slot .newtab-widget header {
+    margin-bottom: 6px;
+  }
+  .calendar-days span {
+    height: 16px;
+  }
+  .nt-slot-left .newtab-widget,
+  .nt-slot-right .newtab-widget {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .nt-slot-left .notes-widget textarea {
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+  .calendar-days span {
+    height: 15px;
+    font-size: 11.5px;
+  }
+  .calendar-week span {
+    font-size: 11.5px;
+    padding-bottom: 1px;
+  }
+  .weather-empty p,
+  .widget-note {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .widget-service-note {
+    font-size: 11px;
+    padding-top: 4px;
+  }
+  .weather-city-row {
+    margin-bottom: 6px;
+  }
+  .weather-city-row input {
+    height: 28px;
+  }
+}
+@media (max-height: 580px) {
+  .newtab-header {
+    padding-top: 8px;
+    padding-bottom: 2px;
+  }
+  .newtab-footer {
+    padding-top: 6px;
+    padding-bottom: 10px;
+  }
+  .newtab-clock {
+    font-size: min(clamp(30px, 5vw, 52px), 13cqw, 8.5vh);
+  }
+  .newtab-greeting-row {
+    margin-bottom: 6px;
+  }
+  .newtab-date {
+    margin-top: 4px;
+  }
+  .newtab-search {
+    margin-top: 10px;
+    height: 42px;
+  }
+  .newtab-main .shortcut-section {
+    margin-top: 8px;
+  }
+  .shortcut-logo-wrap {
+    width: 40px;
+    height: 40px;
+  }
+  .shortcut-tile {
+    width: 66px;
+    gap: 4px;
+    padding: 2px;
+  }
+  .nt-slot-left .notes-widget textarea {
+    min-height: 0;
+  }
+  .calendar-days span {
+    height: 13px;
+    font-size: 10.5px;
+  }
+  .widget-service-note {
+    display: none;
+  }
+  .nt-slot .newtab-widget header > span:first-child {
+    font-size: 12px;
+  }
+}
+
+/* --- narrow windows: one column, clock and search first, then widgets --- */
+@media (max-width: 1080px) {
+  .nt-layout {
+    justify-content: flex-start;
+  }
+  .nt-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(10px, 2vh, 28px);
+    overflow: hidden;
+  }
+  .nt-slot-center {
+    order: 1;
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+  .nt-slot-left {
+    order: 2;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .nt-slot-right {
+    order: 3;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .nt-slot-left .newtab-widget,
+  .nt-slot-right .newtab-widget {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .newtab-hero {
+    width: min(700px, 100%);
+    margin: 0 auto;
+  }
+}
+
+/* --- text follows the page background, not the app theme alone --- */
+.newtab {
+  --nt-text: #F2F2F2;
+  --nt-text-secondary: #C8C8C8;
+  --nt-text-muted: #A3A3A3;
+  --nt-card: color-mix(in srgb, #303030 78%, transparent);
+  --nt-card-2: color-mix(in srgb, #383838 72%, transparent);
+  --nt-border: #383838;
+  color: var(--nt-text);
+}
+.newtab .logo-wordmark {
+  color: var(--nt-text);
+}
+.newtab .logo-wordmark-main {
+  color: var(--nt-text);
+}
+.newtab .logo-wordmark-rest {
+  color: var(--nt-text-secondary);
+}
+.newtab .newtab-clock {
+  color: var(--nt-text);
+}
+.newtab .newtab-date {
+  color: var(--nt-text-secondary);
+}
+.newtab .newtab-greeting {
+  color: var(--accent);
+}
+.newtab .newtab-search {
+  background: var(--nt-card-2);
+}
+.newtab .newtab-search:focus-within {
+  background: var(--nt-card-2);
+}
+.newtab .shortcut-logo-wrap {
+  background: var(--nt-card);
+}
+.newtab .newtab-search > svg {
+  color: var(--nt-text-secondary);
+}
+.newtab .newtab-search input {
+  color: var(--nt-text);
+}
+.newtab .newtab-search input::placeholder {
+  color: var(--nt-text-muted);
+}
+.newtab .shortcut-title {
+  color: var(--nt-text-secondary);
+}
+.newtab .shortcut-tile:hover .shortcut-title {
+  color: var(--nt-text);
+}
+.newtab .shortcut-tile {
+  color: var(--nt-text-secondary);
+}
+.newtab .shortcut-tile:hover {
+  color: var(--nt-text);
+}
+.newtab .newtab-widget {
+  background: var(--nt-card);
+  border-color: color-mix(in srgb, var(--nt-border) 40%, transparent);
+  color: var(--nt-text);
+  overflow: hidden;
+}
+.newtab .notes-widget {
+  display: flex;
+  flex-direction: column;
+}
+.newtab .notes-widget textarea {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.newtab .calendar-widget {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.newtab .newtab-widget header {
+  color: var(--nt-text-secondary);
+}
+.newtab .widget-meta {
+  color: var(--nt-text-muted);
+}
+.newtab .notes-widget textarea {
+  color: var(--nt-text);
+}
+.newtab .notes-widget textarea::placeholder {
+  color: var(--nt-text-muted);
+}
+.newtab .weather-now > strong {
+  color: var(--nt-text);
+}
+.newtab .weather-now span {
+  color: var(--nt-text);
+}
+.newtab .weather-now small,
+.newtab .weather-empty p,
+.newtab .widget-note,
+.newtab .widget-service-note {
+  color: var(--nt-text-muted);
+}
+.newtab .calendar-week span {
+  color: var(--nt-text-muted);
+}
+.newtab .calendar-days span {
+  color: var(--nt-text-secondary);
+}
+.newtab .newtab-footer {
+  color: var(--nt-text-muted);
+}
+.newtab .newtab-footer button {
+  color: var(--nt-text-muted);
+}
+.newtab .newtab-footer button:hover {
+  color: var(--accent);
+}
+.newtab .soft-button {
+  background: color-mix(in srgb, var(--nt-card-2) 62%, transparent);
+  border-color: color-mix(in srgb, var(--nt-border) 45%, transparent);
+  color: var(--nt-text-secondary);
+}
+.newtab .soft-button:hover {
+  background: var(--nt-card-2);
+  color: var(--nt-text);
+}
+.newtab .weather-city-row input {
+  background: color-mix(in srgb, #171717 42%, transparent);
+  color: var(--nt-text);
+}
+.newtab .weather-city-row input::placeholder {
+  color: var(--nt-text-muted);
+}
+.newtab .frequent-strip button {
+  color: var(--nt-text-secondary);
+}
+.newtab .frequent-strip button:hover {
+  color: var(--nt-text);
+}
+
+/* Light page background or light photo: dark text, same page logic. */
+.newtab.is-page-light {
+  --nt-text: #1E1D1B;
+  --nt-text-secondary: #5E5A55;
+  --nt-text-muted: #8B867F;
+  --nt-card: color-mix(in srgb, #FFFFFF 78%, transparent);
+  --nt-card-2: color-mix(in srgb, #FAF9F7 72%, transparent);
+  --nt-border: #D9D5CF;
+}
+.newtab.is-page-light .weather-city-row input {
+  background: color-mix(in srgb, #FFFFFF 42%, transparent);
+}

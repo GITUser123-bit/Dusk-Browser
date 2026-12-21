@@ -1,0 +1,102 @@
+{
+  "name": "dusk-browser",
+  "productName": "Dusk Browser",
+  "version": "0.1.0",
+  "description": "Dusk Browser",
+  "author": "Dusk Browser",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5199 && cross-env DUSK_DEV=1 electron .\"",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit",
+    "build:renderer": "vite build",
+    "build": "npm run typecheck && npm run build:renderer",
+    "test": "vitest run",
+    "smoke": "npm run build && cross-env DUSK_SMOKE=1 electron .",
+    "dist": "npm run build && electron-builder --win nsis",
+    "pack": "npm run build && electron-builder --win dir"
+  },
+  "dependencies": {
+    "lucide-react": "^1.91.0",
+    "nodemailer": "^10.6.7",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "github:castlabs/electron-releases#v45.5.0+wvcus",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.1",
+    "sharp": "^0.34.4",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^4.0.18",
+    "wait-on": "^9.0.1"
+  },
+  "build": {
+    "appId": "com.dusk.browser",
+    "productName": "Dusk Browser",
+    "copyright": "Copyright © 2026 Dusk Browser",
+    "asar": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/renderer/**/*",
+      "electron/**/*",
+      "dusk-mail-server/template.js",
+      "dusk-mail-server/logo.png",
+      "package.json",
+      "build/icon.png",
+      "build/icon.ico",
+      "build/icon-256.png",
+      "build/icon-64.png",
+      "build/icon-32.png",
+      "build/icon-16.png"
+    ],
+    "extraMetadata": {
+      "main": "electron/main.mjs"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Dusk-Browser-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dusk Browser",
+      "uninstallDisplayName": "Dusk Browser",
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "include": "build/installer.nsh"
+    },
+    "fileAssociations": [
+      {
+        "ext": "html",
+        "name": "HTML Document",
+        "role": "Viewer"
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+/* History, Bookmarks, Downloads and Extensions as real tabs.
+   Same card shape and type as the Settings page; narrow windows stack
+   the folder sidebar on top (panels.css .manager-layout rule). */
+.browser-area .panel-page {
+  border-radius: 0;
+}
+
+.manager-card {
+  background: color-mix(in srgb, var(--elevated) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  border-radius: 22px;
+  box-shadow: 0 10px 34px rgb(0 0 0 / 0.10);
+  padding: 14px;
+  margin-top: 18px;
+}
+
+.manager-card:first-child {
+  margin-top: 22px;
+}
+
+.extensions-card .extension-list {
+  gap: 4px;
+}
+
+.extensions-card .extension-row {
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.extension-copy strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.extension-copy span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.extension-copy p {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.permission-note {
+  color: var(--text) !important;
+}
+
+.manager-message {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.history-group header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-group header h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.history-group header > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.day-delete {
+  margin-left: auto;
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.history-row,
+.bookmark-row,
+.download-row {
+  border-radius: 16px;
+}
+
+.history-row:hover,
+.bookmark-row:hover,
+.download-row:hover {
+  background: color-mix(in srgb, var(--elevated) 88%, transparent);
+}
+
+.download-sub span {
+  font-weight: 600;
+}
+
+.manager-toolbar .result-count {
+  font-weight: 650;
+}
+
+@media (max-width: 760px) {
+  .panel-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .panel-header-actions {
+    flex-wrap: wrap;
+  }
+
+  .manager-card {
+    border-radius: 18px;
+    padding: 10px;
+  }
+}

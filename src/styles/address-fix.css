@@ -1,0 +1,43 @@
+/* Address bar steadiness + star look.
+   Loaded last so these rules win over older passes.
+   Typing must not blink: no animated background change on the bar
+   while the input is focused, and the star is a clean round button. */
+
+.address-bar {
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.address-bar:hover {
+  background: var(--address);
+}
+
+.address-bar.is-focused {
+  background: var(--address);
+  border-color: color-mix(in srgb, var(--accent) 58%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.address-bar input {
+  transition: none;
+}
+
+.address-star {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.address-star:hover {
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+  color: var(--text);
+}
+
+.address-star.is-bookmarked {
+  color: var(--accent);
+}
+
+.address-star svg {
+  display: block;
+}

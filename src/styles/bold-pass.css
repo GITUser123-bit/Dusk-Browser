@@ -1,0 +1,154 @@
+/* ---------------------------------------------------------------------------
+   Bold pass (owner request, December 2026):
+   - All interface text at weight 600; wordmark and headings at 700.
+   - No 400/500 text remains in the chrome, panels, menus or dialogs.
+   - Lucide line icons at stroke-width 2.5 (default 2 reads hairline at
+     16-20px). Shapes are unchanged; only the line weight grows.
+   - Resting icon colour lifted from muted grey to near-text grey so
+     controls read bold without a hover.
+   Loaded last so it wins over every earlier weight rule by cascade order.
+   --------------------------------------------------------------------------- */
+
+/* --- text weights --- */
+body,
+p, span, small, label, input, select, textarea,
+.button, .soft-button, .mini-button, .text-button, .btn,
+.menu-item, .menu-title, .menu-foot, .dropdown-menu, .dusk-select-option,
+.dusk-select-field, .tab-title, .workspace-pill, .workspace-name,
+.address-bar input, .newtab-search input,
+.suggestion-copy strong, .suggestion-copy small, .suggestion-tag,
+.suggestion-hint, .suggestion-foot,
+.sidebar-link strong, .sidebar-link small, .sidebar-workspace strong,
+.sidebar-workspace small, .sidebar-download strong, .sidebar-download small,
+.tab-preview-copy strong, .tab-preview-copy span,
+.tab-search-copy strong, .tab-search-copy small, .tab-search-row strong,
+.tab-search-row small,
+.setting-copy strong, .setting-copy span, .setting-row,
+.card-heading p, .card-heading h3,
+.panel-header p, .panel-header h1, .settings-heading p, .settings-heading h2,
+.settings-nav-item, .theme-slot-name, .color-field-label, .color-field button,
+.download-title strong, .download-meta, .download-status,
+.history-main strong, .history-url, .history-time,
+.bookmark-main strong, .bookmark-url,
+.extension-copy > strong, .extension-copy p,
+.profile-card strong, .profile-card p,
+.custom-engine-row strong, .process-row strong, .process-row span,
+.dialog-hint, .fine-print, .muted-copy, .form-stack > label,
+.field-label, .field-hint,
+.app-tooltip, .toast, .toast span,
+.shortcut-title, .newtab-greeting, .newtab-date, .newtab-clock,
+.greeting-pill, .weather-now > strong, .weather-now > span,
+.badge, .button-count,
+.modal-head h2, .modal-head p, .modal-title, .modal-subtitle,
+.empty-state h3, .empty-state p, .inline-message, .private-corner,
+.menu-item kbd, .menu-check,
+.boot-loader, .boot-error,
+.about-logo-row strong, .about-logo-row span,
+.filter-select .dusk-select-field {
+  font-weight: 600;
+}
+
+/* Wordmark (both words), headings and big numbers: 700 */
+.logo-wordmark-main,
+h1, h2, h3,
+.panel-header h1,
+.settings-heading h2,
+.welcome-head h1,
+.card-heading h3,
+.modal-head h2,
+.sidebar-title-row h2,
+.history-group h2,
+.privacy-hero h2,
+.empty-state h3,
+.customizer-section h3,
+.newtab-clock,
+.weather-now > strong,
+.favicon-fallback,
+.soft-button,
+.button.primary,
+.btn.primary {
+  font-weight: 700;
+}
+
+/* --- icon line weight: bold, never hairline --- */
+svg.lucide {
+  stroke-width: 2.5;
+}
+svg.lucide * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* --- resting icon colour: readable without hover --- */
+.icon-button,
+.window-control,
+.new-tab-button,
+.tab-overflow-button,
+.tab-close,
+.tab-audio,
+.menu-close,
+.address-star,
+.address-clear,
+.sidebar-tab,
+.sidebar-search-clear,
+.suggestion-icon,
+.menu-item svg,
+.empty-icon,
+.security-indicator {
+  color: var(--text-secondary);
+}
+.icon-button:hover,
+.window-control:hover,
+.new-tab-button:hover,
+.tab-overflow-button:hover,
+.menu-close:hover,
+.address-star:hover,
+.address-clear:hover,
+.sidebar-tab:hover {
+  color: var(--text);
+}
+
+/* --- specific faint spots from the screenshots --- */
+.logo-wordmark-main {
+  color: var(--text);
+}
+/* Wordmark: 16px everywhere. In the title bar it may shrink as the
+   window narrows, so it never pushes the window buttons off-screen. */
+.logo-wordmark {
+  font-size: 18px;
+}
+.logo-wordmark-main {
+  font-weight: 700;
+}
+.logo-wordmark-rest {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+.titlebar .logo-wordmark {
+  font-size: clamp(13px, 2.2vw, 18px);
+}
+.shortcut-title {
+  color: var(--text-secondary);
+}
+.shortcut-tile {
+  color: var(--text-secondary);
+}
+.shortcut-tile:hover {
+  color: var(--text);
+}
+.shortcut-add {
+  color: var(--text-secondary);
+}
+.shortcut-add .shortcut-icon {
+  color: var(--text-secondary);
+}
+.soft-button {
+  color: var(--text);
+}
+.newtab-greeting {
+  color: var(--text-secondary);
+}
+
+/* Disabled nav arrows: dimmed by design, but still clearly visible */
+.icon-button:disabled {
+  opacity: 0.55;
+}

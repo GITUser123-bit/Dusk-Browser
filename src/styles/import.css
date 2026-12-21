@@ -1,0 +1,141 @@
+/* Import screen: shared by first run and Settings. Compact, theme-aware. */
+
+.import-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.import-lead {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.import-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.import-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.import-row.is-disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.import-row input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+.import-row-name {
+  font-weight: 600;
+}
+
+.import-row-note {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.import-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.import-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.import-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+
+.import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.import-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.import-local {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.import-error {
+  margin: 0;
+  color: var(--danger, #ff8d85);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.import-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.import-result-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.import-result-line svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--success, #8fd6a5);
+}
+
+/* First-run placement inside the welcome card. */
+.welcome-import-panel {
+  padding: 0 38px 26px;
+}
+
+.welcome-import-panel .import-box {
+  max-width: 640px;
+}
+
+@media (max-width: 640px) {
+  .welcome-import-panel {
+    padding: 0 18px 20px;
+  }
+}

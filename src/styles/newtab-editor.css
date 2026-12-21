@@ -1,0 +1,253 @@
+/* ---------------------------------------------------------------------------
+   New-tab layout: left widget rail + centre column, and editor mode.
+   Default: left column (notes, weather, calendar stacked) | centre column
+   (greeting/clock/date/search/tiles). Narrow windows: left rail goes under
+   the centre content in one column.
+   Editor mode: soft dashed outlines on every item and slot, a drag grip,
+   snap-to-slot drops (never off screen, never under another widget).
+   This file loads after newtab-my.css and only overrides the layout.
+   --------------------------------------------------------------------------- */
+
+/* --- layout shell --- */
+.newtab-main {
+  width: min(1240px, calc(100% - 40px));
+  justify-content: center;
+}
+.nt-layout {
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.nt-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nt-layout-saved {
+  position: fixed;
+  left: 50%;
+  bottom: 54px;
+  z-index: 1300;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--elevated);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  pointer-events: none;
+  animation: nt-saved-in 2000ms ease both;
+}
+@keyframes nt-saved-in {
+  0% { opacity: 0; transform: translate(-50%, 8px); }
+  12% { opacity: 1; transform: translate(-50%, 0); }
+  78% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+.nt-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.nt-slot-left {
+  order: 1;
+  flex: 0 0 288px;
+  width: 288px;
+  padding-top: 6px;
+}
+.nt-slot-center {
+  order: 2;
+  flex: 1 1 auto;
+  align-items: center;
+}
+.nt-slot-right {
+  order: 3;
+  flex: 0 0 288px;
+  width: 288px;
+  padding-top: 6px;
+}
+.nt-slot-bottom {
+  margin-top: 26px;
+  align-items: center;
+}
+.newtab-main .newtab-hero {
+  width: min(700px, 100%);
+}
+.newtab-main .shortcut-section {
+  width: 100%;
+}
+
+/* left rail cards fill the narrow column */
+.nt-slot-left .newtab-widget,
+.nt-slot-right .newtab-widget {
+  width: 100%;
+  min-height: 0;
+  border-radius: 24px;
+}
+.nt-slot-left .notes-widget textarea {
+  min-height: 76px;
+}
+
+/* --- weather city input inside the card --- */
+.weather-city-row {
+  margin-bottom: 10px;
+}
+.weather-city-row input {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  outline: none;
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.weather-city-row input::placeholder {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.weather-city-row input:focus {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* --- editor bar --- */
+.nt-editor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--elevated) 78%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.nt-editor-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.nt-editor-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nt-editor-actions .soft-button.is-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.nt-editor-actions .soft-button.is-primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, white);
+  color: var(--accent-text);
+}
+
+/* --- editor outlines and drag grips --- */
+.newtab-main.is-editing .nt-slot {
+  border-radius: 22px;
+  outline: 1.5px dashed color-mix(in srgb, var(--accent) 40%, transparent);
+  outline-offset: 6px;
+  padding: 6px;
+}
+.newtab-main.is-editing .nt-slot.is-drop-target {
+  outline-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.nt-slot-empty {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.nt-item.is-editable {
+  outline: 1.5px dashed color-mix(in srgb, var(--text) 35%, transparent);
+  outline-offset: 4px;
+  border-radius: 24px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.nt-item.is-editable:active {
+  cursor: grabbing;
+}
+.newtab-main.is-editing .shortcut-tile,
+.newtab-main.is-editing .frequent-strip button {
+  pointer-events: none;
+}
+.nt-drag-handle {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin-bottom: 8px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.nt-slot-center .nt-drag-handle,
+.nt-slot-bottom .nt-drag-handle {
+  align-self: center;
+}
+.nt-item.is-dragging-widget {
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+  opacity: 0.96;
+}
+.nt-item.is-drag-source {
+  opacity: 0.35;
+}
+
+/* --- narrow windows: one column, left rail under the centre --- */
+@media (max-width: 1080px) {
+  .nt-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nt-slot-center {
+    order: 1;
+  }
+  .nt-slot-left {
+    order: 2;
+    flex: none;
+    width: 100%;
+    padding-top: 0;
+  }
+  .nt-slot-right {
+    order: 3;
+    flex: none;
+    width: 100%;
+    padding-top: 0;
+  }
+  .nt-slot-left .newtab-widget,
+  .nt-slot-right .newtab-widget {
+    width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .newtab-main {
+    width: calc(100% - 28px);
+  }
+}

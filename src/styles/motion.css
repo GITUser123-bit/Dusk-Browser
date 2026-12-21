@@ -1,0 +1,90 @@
+/* ---------------------------------------------------------------------------
+   Motion. Opening: 120-220ms ease-out. Closing: 140-180ms ease-in.
+   Only opacity and transform move. Reduced motion stays instant in base.css.
+   --------------------------------------------------------------------------- */
+@keyframes dusk-surface-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(4px) scale(0.995); }
+}
+@keyframes dusk-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes dusk-panel-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(6px); }
+}
+@keyframes dusk-tooltip-out {
+  from { opacity: 1; transform: translateX(-50%); }
+  to   { opacity: 0; transform: translateX(-50%) translateY(3px); }
+}
+
+/* Closing states. JS keeps the element in the DOM until the animation ends. */
+.main-menu.is-closing,
+.dropdown-menu.is-closing,
+.address-popover.is-closing,
+.tab-preview.is-closing,
+.popover.is-closing,
+.dusk-select-list.is-closing {
+  animation: dusk-surface-out 150ms ease-in forwards;
+}
+.app-tooltip.is-closing {
+  animation: dusk-tooltip-out 140ms ease-in forwards;
+}
+.panel-layer.is-closing {
+  animation: dusk-panel-out 170ms ease-in forwards;
+}
+.modal-backdrop.is-closing {
+  animation: dusk-fade-out 160ms ease-in forwards;
+}
+.modal-card.is-closing {
+  animation: dusk-surface-out 170ms ease-in forwards;
+}
+.tab-search-backdrop.is-closing {
+  animation: dusk-fade-out 150ms ease-in forwards;
+}
+.tab-search-backdrop.is-closing .tab-search-modal {
+  animation: dusk-surface-out 160ms ease-in forwards;
+}
+.toast.is-closing {
+  animation: dusk-panel-out 160ms ease-in forwards;
+}
+.sidebar.is-closing {
+  animation: dusk-surface-out 160ms ease-in forwards;
+}
+
+/* -----------------------------------------------------------------------
+   Extra soft motion (point 12). Transform + opacity only.
+   ----------------------------------------------------------------------- */
+* {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+button, .button, .icon-btn, .tab, .menu-item, .dropdown-item,
+.bookmark-tile, .widget-card, .toast, .modal-card, .panel-layer,
+.address-suggestion, .sidebar-icon {
+  transition: transform 160ms ease-out, opacity 160ms ease-out, background-color 160ms ease, color 160ms ease;
+}
+button:active, .button:active, .icon-btn:active { transform: scale(0.97); }
+.sidebar-icon { transition: transform 140ms ease-out; }
+.sidebar-icon:hover { transform: scale(1.08); }
+.sidebar-icon:active { transform: scale(0.94); }
+.bookmark-tile:hover { transform: translateY(-3px) scale(1.02); }
+.bookmark-tile:active { transform: scale(0.97); }
+.tab:hover { transform: translateY(-1px); }
+
+@keyframes tab-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes tab-out { from { opacity: 1; transform: scaleX(1); } to { opacity: 0; transform: scaleX(0); } }
+@keyframes slide-up-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scale-fade-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+.tab.is-new { animation: tab-in 180ms ease-out; }
+.tab.is-closing { animation: tab-out 160ms ease-in forwards; }
+.toast, .modal-card, .panel-layer, .dropdown-menu, .main-menu {
+  animation: scale-fade-in 180ms ease-out;
+}
+.address-popover, .address-suggestions { animation: slide-up-fade 160ms ease-out; }
+
+body.tab-dragging *, body.tile-resizing * {
+  transition: none !important;
+  animation: none !important;
+}

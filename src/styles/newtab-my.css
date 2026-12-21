@@ -1,0 +1,419 @@
+/* ---------------------------------------------------------------------------
+   Dusk start page, Material You feel, Dusk's own style.
+   Large rounded shapes, soft tonal surfaces (no hard borders), generous
+   space, spring-like motion. Everything follows the theme colours, so it
+   works in dark and light themes. Loaded after look-feel.css.
+   Layout: hero column centred, weather + note cards to the side on wide
+   windows, stacked below on medium and narrow windows. Tiles wrap.
+   --------------------------------------------------------------------------- */
+
+.newtab {
+  --my-spring: cubic-bezier(0.34, 1.45, 0.5, 1);
+  --my-surface: color-mix(in srgb, var(--card) 78%, var(--accent) 6%);
+  --my-surface-2: color-mix(in srgb, var(--elevated) 72%, var(--accent) 5%);
+  --my-glow: color-mix(in srgb, var(--accent) 16%, transparent);
+  /* Disc behind each shortcut tile. A tile may set --tile-disc itself
+     (the site colour). --tile-mark is the mark colour when adaptive
+     colours recolour a single-colour mark. */
+  --tile-disc: linear-gradient(145deg,
+    color-mix(in srgb, var(--accent) 30%, var(--card)),
+    color-mix(in srgb, var(--accent) 12%, var(--elevated)));
+  --tile-mark: var(--accent);
+}
+
+/* --- greeting pill, clock, date --- */
+.newtab-greeting-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+  animation: my-rise 480ms var(--my-spring) both;
+}
+.newtab-greeting {
+  margin: 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.newtab-clock {
+  font-size: min(clamp(56px, 8.5vw, 104px), 15cqw);
+  letter-spacing: -0.05em;
+  text-shadow: 0 10px 60px var(--my-glow);
+  animation: my-rise 520ms var(--my-spring) both;
+  max-width: 100%;
+  overflow: hidden;
+}
+.newtab-date {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  animation: my-rise 560ms var(--my-spring) both;
+}
+
+/* --- search pill --- */
+.newtab-search {
+  width: min(640px, 100%);
+  height: 60px;
+  margin-top: 36px;
+  padding: 0 7px 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--my-surface-2);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.20),
+    inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
+  animation: my-rise 600ms var(--my-spring) both;
+}
+.newtab-search:focus-within {
+  border: 0;
+  background: color-mix(in srgb, var(--elevated) 88%, var(--accent) 6%);
+  box-shadow:
+    0 22px 64px rgba(0, 0, 0, 0.26),
+    0 0 0 4px var(--accent-soft),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+  transform: translateY(-1px);
+}
+.newtab-search > svg {
+  color: var(--text-secondary);
+}
+.newtab-search input {
+  font-size: 15px;
+  font-weight: 600;
+}
+.newtab-search input::placeholder {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.newtab-search-button {
+  width: 44px;
+  height: 44px;
+}
+
+/* --- shortcut tiles: the site logo fitted whole inside the disc --- */
+.shortcut-section {
+  margin-top: 34px;
+}
+.shortcut-grid {
+  gap: 18px 16px;
+}
+.shortcut-tile {
+  width: 92px;
+  min-height: 0;
+  gap: 9px;
+  padding: 6px 4px 4px;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--text-secondary);
+  animation: my-tile-in 520ms var(--my-spring) both;
+  transition: transform 180ms var(--my-spring), color 160ms ease;
+}
+.shortcut-tile:hover {
+  background: transparent;
+  transform: translateY(-4px);
+  color: var(--text);
+}
+.shortcut-tile:active {
+  transform: scale(0.94);
+  transition-duration: 90ms;
+}
+.shortcut-logo-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: 0 0 auto;
+  background: var(--tile-disc);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent);
+  transition: box-shadow 200ms ease, transform 180ms var(--my-spring);
+}
+.shortcut-tile:hover .shortcut-logo-wrap {
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.28),
+    0 0 0 3px var(--accent-soft),
+    inset 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent);
+}
+.shortcut-logo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--tile-disc);
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.shortcut-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
+}
+/* Fitted logo: the mark sits in the disc directly. No inner plate.
+   Material You rule (style.css, .adaptive-icons): the logo box is
+   70.71% of the circle, so the whole logo sits inside the round
+   tile, keeps its shape, and never touches the rim as a plate.
+   Wide or tall logos fit whole with even space. The wrap clips
+   to the circle. */
+.shortcut-logo-fit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--tile-disc);
+}
+.shortcut-logo-fit .shortcut-logo-img-fit,
+.shortcut-logo-fit .shortcut-logo-mark {
+  width: 70.71%;
+  height: 70.71%;
+  overflow: hidden;
+  clip-path: circle(50% at 50% 50%);
+}
+.shortcut-logo-fit .shortcut-logo-img-fit {
+  object-fit: contain;
+  /* The logo PNG is a square plate (for example Codingal: a blue
+     square with the penguin on it). Shrinking it to 70.71% still
+     shows that square plate inside the circle. So clip the plate
+     itself to a circle: the square edge can never show. */
+  clip-path: circle(50% at 50% 50%);
+  border-radius: 50%;
+}
+.shortcut-logo-fit .shortcut-logo-mark {
+  /* Single-colour mark painted in the theme colour. The logo's own
+     alpha shape is the mask; the disc keeps the site colour behind it. */
+  background: var(--tile-mark);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  clip-path: circle(50% at 50% 50%);
+}
+.shortcut-logo-fit.is-fill .shortcut-logo-mark {
+  width: 70.71%;
+  height: 70.71%;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.shortcut-logo-img-fit {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+  image-rendering: auto;
+}
+.shortcut-logo-fit .shortcut-logo-img-fit {
+  object-fit: contain;
+}
+/* Square logos also sit at the 70.71% box (see above). No cover,
+   so no corner of a square logo is cut by the circle. */
+.shortcut-logo-fit.is-fill .shortcut-logo-img-fit {
+  object-fit: contain;
+}
+.shortcut-monogram {
+  font-size: 24px;
+  letter-spacing: 0;
+}
+.shortcut-title {
+  max-width: 92px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.shortcut-tile:hover .shortcut-title {
+  color: var(--text);
+}
+.shortcut-add-disc {
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.shortcut-tile:hover .shortcut-add-disc {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* --- cards: weather + note (and calendar when on) --- */
+.newtab-main {
+  align-items: stretch;
+}
+.my-cards {
+  width: 100%;
+  max-width: 1160px;
+  margin: 46px auto 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.my-cards .newtab-widget {
+  min-height: 168px;
+  padding: 20px 22px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--my-surface);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.18);
+  animation: my-rise 560ms var(--my-spring) both;
+}
+.my-cards .newtab-widget:hover {
+  transform: translateY(-2px);
+}
+.my-cards .notes-widget textarea {
+  font-size: 15px;
+  font-weight: 600;
+}
+.my-cards .weather-now > strong {
+  font-size: 52px;
+  font-weight: 700;
+}
+.my-cards .widget-meta {
+  color: var(--text-muted);
+}
+.my-cards .widget-service-note {
+  opacity: 1;
+}
+
+/* --- motion --- */
+@keyframes my-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes my-tile-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.newtab-hero > .shortcut-section { animation: none; }
+
+/* --- sizes: cards stack on medium and narrow windows --- */
+@media (max-width: 900px) {
+  .my-cards {
+    grid-template-columns: 1fr;
+  }
+  .shortcut-grid {
+    gap: 14px 12px;
+  }
+  .shortcut-tile {
+    width: 80px;
+  }
+  .shortcut-logo-wrap {
+    width: 54px;
+    height: 54px;
+  }
+  .newtab-clock {
+    font-size: min(clamp(48px, 11vw, 72px), 16cqw);
+  }
+}
+@media (max-width: 640px) {
+  .newtab-main {
+    width: calc(100% - 28px);
+  }
+  .shortcut-tile {
+    width: 72px;
+  }
+  .shortcut-logo-wrap {
+    width: 50px;
+    height: 50px;
+  }
+  .newtab-search {
+    height: 56px;
+  }
+}
+
+/* --- shortcut picture, order, and editor --- */
+.shortcut-tile-wrap {
+  position: relative;
+  border-radius: 24px;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 180ms ease;
+}
+.shortcut-tile-wrap.is-drag-source { opacity: 0.45; }
+.shortcut-tile-wrap.is-drop-target { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 18px; }
+.shortcut-custom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+  clip-path: circle(50% at 50% 50%);
+}
+.shortcut-edit-chip {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: none;
+  place-items: center;
+  background: var(--elevated);
+  color: var(--text);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3), inset 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent);
+  cursor: pointer;
+  z-index: 3;
+}
+.newtab-main.is-editing .shortcut-edit-chip { display: grid; }
+.shortcut-order-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.shortcut-editor .shortcut-picture-row {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.shortcut-preview {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: 0 0 auto;
+  background: var(--tile-disc);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.25), inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.shortcut-preview:focus-visible { box-shadow: 0 0 0 3px var(--accent-soft), 0 14px 34px rgba(0,0,0,0.25); }
+.shortcut-preview:active { cursor: grabbing; }
+.shortcut-preview img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.shortcut-preview-letter { font-size: 34px; font-weight: 700; color: var(--text); }
+.shortcut-picture-controls { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.shortcut-picture-controls > span { color: var(--text-secondary); font-size: 13px; line-height: 1.4; }
+.shortcut-picture-controls label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.shortcut-picture-buttons, .shortcut-move-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.shortcut-editor-error { margin: 0; color: var(--danger); font-size: 13px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .shortcut-tile-wrap { transition: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newtab-greeting-row, .newtab-clock, .newtab-date, .newtab-search,
+  .shortcut-tile, .my-cards .newtab-widget {
+    animation-duration: 1ms !important;
+  }
+}
